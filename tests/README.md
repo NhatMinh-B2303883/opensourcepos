@@ -116,3 +116,7 @@ Be sure to modify the test case (or create your own) to point to your seed and m
 and include any additional steps to be run before tests in the `setUp()` method.
 See [Testing Your Database](https://codeigniter.com/user_guide/testing/database.html)
 for details.
+
+### Customer import queue concurrency
+
+Run `php tests/Integration/CustomerImportJobRace.php 3` separately from PHPUnit. Use the isolated database configured in the `tests` group and run it while other suites are idle. The harness migrates that schema if needed and deletes its own fixtures before exiting. It uses InnoDB, `FOR UPDATE SKIP LOCKED` and independent PHP processes. Each round checks both orders for Pause and worker/manual Claim, two workers contending for one job, and one committed import per successful claim. The log includes process and database connection IDs.
