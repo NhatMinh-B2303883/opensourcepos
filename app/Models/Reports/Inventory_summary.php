@@ -21,7 +21,7 @@ class Inventory_summary extends Report
             ['item_name'         => lang('Reports.item_name')],
             ['item_number'       => lang('Reports.item_number')],
             ['category'          => lang('Reports.category')],
-            ['quantity'          => lang($historical ? 'Reports.inventory_closing_quantity' : 'Reports.quantity')],
+            ['quantity'          => lang($historical ? 'InventorySummary.closing_quantity' : 'Reports.quantity')],
             ['low_sell_quantity' => lang('Reports.low_sell_quantity')],
             ['reorder_level'     => lang('Reports.reorder_level')],
             ['location_name'     => lang('Reports.stock_location')],
@@ -30,8 +30,8 @@ class Inventory_summary extends Report
             ['subtotal'          => lang('Reports.sub_total_value'), 'sorter' => 'number_sorter']
         ];
         if ($historical) {
-            $columns[] = ['opening_quantity' => lang('Reports.inventory_opening_quantity')];
-            $columns[] = ['movement_quantity' => lang('Reports.inventory_movement_quantity')];
+            $columns[] = ['opening_quantity' => lang('InventorySummary.opening_quantity')];
+            $columns[] = ['movement_quantity' => lang('InventorySummary.movement_quantity')];
         }
 
         return $columns;

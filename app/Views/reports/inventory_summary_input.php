@@ -36,11 +36,11 @@ if (isset($error)) {
     </div>
 
     <div class="form-group form-group-sm">
-        <?= form_label(lang('Reports.inventory_from_date'), 'from_date', ['class' => 'control-label col-2']) ?>
+        <?= form_label(lang('InventorySummary.from_date'), 'from_date', ['class' => 'control-label col-2']) ?>
         <div class="col-3">
             <input type="date" id="from_date" name="from_date" class="form-control">
         </div>
-        <?= form_label(lang('Reports.inventory_to_date'), 'to_date', ['class' => 'control-label col-2']) ?>
+        <?= form_label(lang('InventorySummary.to_date'), 'to_date', ['class' => 'control-label col-2']) ?>
         <div class="col-3">
             <input type="date" id="to_date" name="to_date" class="form-control">
         </div>

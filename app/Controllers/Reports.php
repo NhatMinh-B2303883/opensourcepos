@@ -2200,7 +2200,7 @@ class Reports extends Secure_Controller
             $from = $this->inventoryReportDate($fromDate);
             $to = $this->inventoryReportDate($toDate);
             if ($from === null || $to === null || $from > $to) {
-                return $this->response->setStatusCode(400)->setBody(esc(lang('Reports.inventory_invalid_dates')));
+                return $this->response->setStatusCode(400)->setBody(esc(lang('InventorySummary.invalid_dates')));
             }
 
             $inputs['from_date'] = $from->format('Y-m-d H:i:s');
@@ -2232,7 +2232,7 @@ class Reports extends Secure_Controller
 
         $data = [
             'title'        => lang('Reports.inventory_summary_report'),
-            'subtitle'     => $historical ? lang('Reports.inventory_period', [$fromDate, $toDate]) : '',
+            'subtitle'     => $historical ? lang('InventorySummary.period', [$fromDate, $toDate]) : '',
             'headers'      => $this->inventory_summary->getDataColumns($historical),
             'data'         => $tabular_data,
             'summary_data' => $this->inventory_summary->getSummaryData($report_data, $historical)

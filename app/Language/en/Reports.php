@@ -1,13 +1,6 @@
 <?php
 
 return [
-    'inventory_from_date' => 'From date',
-    'inventory_to_date' => 'To date',
-    'inventory_invalid_dates' => 'Enter a valid start and end date. The start date must be on or before the end date.',
-    'inventory_period' => '{0} to {1} (inclusive)',
-    'inventory_opening_quantity' => 'Opening Qty',
-    'inventory_movement_quantity' => 'Net Movement',
-    'inventory_closing_quantity' => 'Closing Qty',
     'all'                                     => 'All',
     'authority'                               => 'Authority',
     'canceled'                                => 'Canceled',

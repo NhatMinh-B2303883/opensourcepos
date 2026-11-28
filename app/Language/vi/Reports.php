@@ -1,13 +1,6 @@
 <?php
 
 return [
-    'inventory_from_date' => 'Từ ngày',
-    'inventory_to_date' => 'Đến ngày',
-    'inventory_invalid_dates' => 'Hãy nhập hai ngày hợp lệ. Ngày bắt đầu phải bằng hoặc trước ngày kết thúc.',
-    'inventory_period' => 'Từ {0} đến hết ngày {1}',
-    'inventory_opening_quantity' => 'Tồn đầu kỳ',
-    'inventory_movement_quantity' => 'Biến động ròng',
-    'inventory_closing_quantity' => 'Tồn cuối kỳ',
     'all'                                     => 'Tất cả',
     'authority'                               => 'Thẩm quyền',
     'canceled'                                => 'Đã hủy',
