@@ -117,7 +117,15 @@ input#amount_tendered:disabled {
 }
 
 @media (max-width: 767.98px) {
-    #sale_totals {
+    #register_wrapper,
+    #overall_sale {
+        float: none;
+        width: 100%;
+        margin-left: 0;
+    }
+
+    #sale_totals,
+    #payment_totals {
         table-layout: fixed;
         overflow-wrap: anywhere;
     }

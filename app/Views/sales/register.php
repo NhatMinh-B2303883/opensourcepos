@@ -150,6 +150,7 @@ helper('url');
 
     <!-- Sale Items List -->
 
+    <div class="table-responsive">
     <table class="sales_table_100" id="register">
         <thead>
             <tr>
@@ -300,6 +301,7 @@ helper('url');
             ?>
         </tbody>
     </table>
+    </div>
 </div>
 
 <!-- Overall Sale -->
