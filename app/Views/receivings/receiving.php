@@ -103,6 +103,7 @@ if (isset($success)) {
 
     <!-- Receiving Items List -->
 
+    <div class="table-responsive">
     <table class="sales_table_100" id="register">
         <thead>
             <tr>
@@ -237,6 +238,7 @@ if (isset($success)) {
             ?>
         </tbody>
     </table>
+    </div>
 </div>
 
 <!-- Overall Receiving -->

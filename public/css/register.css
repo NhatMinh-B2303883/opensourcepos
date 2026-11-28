@@ -115,3 +115,10 @@ input#amount_tendered:disabled {
 #buttons_sale .btn {
     min-width: 120px;
 }
+
+@media (max-width: 767.98px) {
+    #sale_totals {
+        table-layout: fixed;
+        overflow-wrap: anywhere;
+    }
+}

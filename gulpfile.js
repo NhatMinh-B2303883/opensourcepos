@@ -11,7 +11,7 @@ import zip from 'gulp-zip';
 
 import { exec } from 'node:child_process';
 import fs from 'node:fs/promises';
-import { PassThrough, Readable } from 'node:stream';
+import { PassThrough, Readable, Transform } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 import { promisify } from 'node:util';
 
@@ -115,13 +115,21 @@ gulp.task('update-licenses', async function() {
 // =============================================================================
 
 // Copy Bootswatch 5 theme stylesheets to public/resources/bootswatch5/,
-// excluding themes that were not present in Bootswatch 3
+// Themes retain their system font fallbacks for offline installations.
 gulp.task('copy-bootswatch5', function() {
     return pipeline(
         gulp.src([
             './node_modules/bootswatch5/dist/*/*.min.css',
             `!./node_modules/bootswatch5/dist/{${BOOTSWATCH5_EXCLUDED_THEMES.join(',')}}/**`
         ], { base: './node_modules/bootswatch5/dist', encoding: false }),
+        new Transform({
+            objectMode: true,
+            transform(file, _encoding, callback) {
+                const css = file.contents.toString('utf8');
+                file.contents = Buffer.from(css.replace(/@import\s+url\(\s*["']?https:\/\/fonts\.googleapis\.com\/[^)]+\)\s*;/gi, ''));
+                callback(null, file);
+            }
+        }),
         gulp.dest('public/resources/bootswatch5')
     );
 });
