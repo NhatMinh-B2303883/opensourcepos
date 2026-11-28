@@ -1272,7 +1272,7 @@ class Items extends Secure_Controller
     {
         helper('importfile');
         try {
-            if ($_FILES['file_path']['error'] !== UPLOAD_ERR_OK) {
+            if (($_FILES['file_path']['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK) {
                 return $this->response->setJSON(['success' => false, 'message' => lang('Items.csv_import_failed')]);
             } else {
                 if (file_exists($_FILES['file_path']['tmp_name'])) {

@@ -181,7 +181,7 @@ class CustomersCsvImportTest extends CIUnitTestCase
         unlink($tempFile);
     }
 
-    public function testMixedValidAndInvalidEmails(): void
+    public function testPostImportCsvFile_RollsBackWhenLaterRowIsInvalid(): void
     {
         $this->loginAsEmployee();
 
@@ -205,12 +205,13 @@ class CustomersCsvImportTest extends CIUnitTestCase
         $result = $this->post('/customers/importCsvFile');
 
         $result->assertOK();
+        $this->assertFalse(json_decode($result->getJSON(), true)['success']);
 
         $validCustomer1 = $this->findCustomerByEmail('valid@example.com');
-        $this->assertNotNull($validCustomer1, 'Valid customer should be imported');
+        $this->assertNull($validCustomer1, 'Rows written before the invalid record must roll back');
 
         $validCustomer2 = $this->findCustomerByEmail('another@example.com');
-        $this->assertNotNull($validCustomer2, 'Another valid customer should be imported');
+        $this->assertNull($validCustomer2, 'Rows after the invalid record must not be imported');
 
         $invalidCustomer = $this->findCustomerByEmail('invalid-email');
         $this->assertNull($invalidCustomer, 'Invalid email customer should not be imported');

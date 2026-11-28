@@ -2,6 +2,7 @@
 
 namespace App\Controllers;
 
+use App\Libraries\CustomerCsvImport;
 use App\Libraries\Mailchimp_lib;
 
 use App\Models\Customer;
@@ -11,6 +12,8 @@ use CodeIgniter\HTTP\DownloadResponse;
 use CodeIgniter\HTTP\ResponseInterface;
 use Config\OSPOS;
 use Config\Services;
+use InvalidArgumentException;
+use RuntimeException;
 use stdClass;
 
 class Customers extends Persons
@@ -381,9 +384,8 @@ class Customers extends Persons
      */
     public function getCsv(): DownloadResponse
     {
-        $name = 'importCustomers.csv';
-        $data = file_get_contents(WRITEPATH . "uploads/$name");
-        return $this->response->download($name, $data);
+        helper('importfile');
+        return $this->response->download('importCustomers.csv', "\xEF\xBB\xBF" . implode(',', customerImportHeaders()) . "\r\n");
     }
 
     /**
@@ -405,89 +407,26 @@ class Customers extends Persons
      */
     public function postImportCsvFile(): ResponseInterface
     {
-        if ($_FILES['file_path']['error'] != UPLOAD_ERR_OK) {
+        $upload = $_FILES['file_path'] ?? [];
+        if (($upload['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK) {
             return $this->response->setJSON(['success' => false, 'message' => lang('Customers.csv_import_failed')]);
-        } else {
-            if (($handle = fopen($_FILES['file_path']['tmp_name'], 'r')) !== false) {
-                // Skip the first row as it's the table description
-                fgetcsv($handle);
-                $rowNumber = 1;
+        }
 
-                $failCodes = [];
+        helper('importfile');
+        try {
+            $rows = readCustomerImportCsv($upload['tmp_name']);
+            $employeeId = (int) $this->employee->get_logged_in_employee_info()->person_id;
+            $contacts = (new CustomerCsvImport())->import($rows, $employeeId);
+        } catch (InvalidArgumentException | RuntimeException $error) {
+            return $this->response->setJSON(['success' => false, 'message' => esc($error->getMessage())]);
+        }
 
-                while (($data = fgetcsv($handle)) !== false) {
-                    $consent = $data[3] == '' ? 0 : 1;
-
-                    if (sizeof($data) >= 16 && $consent) {
-                        $email = filter_var(strtolower($data[4]), FILTER_SANITIZE_EMAIL);
-                        
-                        // Empty email is allowed, but if provided it must be valid
-                        if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
-                            $failCodes[] = 'Row ' . $rowNumber . ': Invalid email format';
-                            ++$rowNumber;
-                            continue;
-                        }
-                        
-                        $person_data = [
-                            'first_name'   => $data[0],
-                            'last_name'    => $data[1],
-                            'gender'       => $data[2],
-                            'email'        => $email,
-                            'phone_number' => $data[5],
-                            'address_1'    => $data[6],
-                            'address_2'    => $data[7],
-                            'city'         => $data[8],
-                            'state'        => $data[9],
-                            'zip'          => $data[10],
-                            'country'      => $data[11],
-                            'comments'     => $data[12]
-                        ];
-
-                        $customer_data = [
-                            'consent'       => $consent,
-                            'company_name'  => $data[13],
-                            'discount'      => $data[15],
-                            'discount_type' => $data[16],
-                            'taxable'       => $data[17] == '' ? 0 : 1,
-                            'date'          => date('Y-m-d H:i:s'),
-                            'employee_id'   => $this->employee->get_logged_in_employee_info()->person_id
-                        ];
-                        $account_number = $data[14];
-
-                        // Don't duplicate people with same email
-                        $invalidated = $this->customer->check_email_exists($email);
-
-                        if ($account_number != '') {
-                            $customer_data['account_number'] = $account_number;
-                            $invalidated &= $this->customer->check_account_number_exists($account_number);
-                        }
-                    } else {
-                        $invalidated = true;
-                    }
-
-                    if ($invalidated) {
-                        $failCodes[] = $rowNumber;
-                        log_message('error', "Row $rowNumber was not imported: Either email or account number already exist or data was invalid.");
-                    } elseif ($this->customer->saveCustomer($person_data, $customer_data)) {
-                        // Save customer to Mailchimp selected list
-                        $this->mailchimp_lib->addOrUpdateMember($this->_list_id, $person_data['email'], $person_data['first_name'], '', $person_data['last_name']);
-                    } else {
-                        $failCodes[] = $rowNumber;
-                    }
-
-                    ++$rowNumber;
-                }
-
-                if (count($failCodes) > 0) {
-                    $message = lang('Customers.csv_import_partially_failed', [count($failCodes), implode(', ', $failCodes)]);
-
-                    return $this->response->setJSON(['success' => false, 'message' => $message]);
-                } else {
-                    return $this->response->setJSON(['success' => true, 'message' => lang('Customers.csv_import_success')]);
-                }
-            } else {
-                return $this->response->setJSON(['success' => false, 'message' => lang('Customers.csv_import_nodata_wrongformat')]);
+        foreach ($contacts as [$email, $firstName, $lastName]) {
+            if ($email !== '') {
+                $this->mailchimp_lib->addOrUpdateMember($this->_list_id, $email, $firstName, '', $lastName);
             }
         }
+
+        return $this->response->setJSON(['success' => true, 'message' => lang('Customers.csv_import_success')]);
     }
 }

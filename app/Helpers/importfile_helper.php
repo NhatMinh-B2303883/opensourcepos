@@ -15,7 +15,7 @@ function generateStockLocationHeaders(array $locations): string
     $locationHeaders = '';
 
     foreach ($locations as $locationName) {
-        $locationHeaders .= ',"location_' . $locationName . '"';
+        $locationHeaders .= ',"location_' . str_replace('"', '""', $locationName) . '"';
     }
 
     return $locationHeaders;
@@ -27,7 +27,7 @@ function generateAttributeHeaders(array $attributeNames): string
     unset($attributeNames[-1]);
 
     foreach ($attributeNames as $attributeName) {
-        $attributeHeaders .= ',"attribute_' . $attributeName . '"';
+        $attributeHeaders .= ',"attribute_' . str_replace('"', '""', $attributeName) . '"';
     }
 
     return $attributeHeaders;
@@ -38,31 +38,53 @@ function generateAttributeHeaders(array $attributeNames): string
  * @param string $file_name
  * @return array A multidimensional array of rows found within the file and their associative key/value pairs.
  */
-function get_csv_file(string $file_name): array
+function get_csv_file(string $file_name, array $aliases = []): array
 {
-    $csvRows = false;
+    $csvFile = is_readable($file_name) ? fopen($file_name, 'rb') : false;
+    if ($csvFile === false) {
+        throw new InvalidArgumentException(lang('CsvImport.unreadable'));
+    }
 
-    if (($csvFile = fopen($file_name, 'r')) !== false) {
-        helper('security');
-
-        $csvRows = [];
-
+    try {
         if (bomExists($csvFile)) {
             fseek($csvFile, 3);
         }
-
-        $headers = fgetcsv($csvFile);
-
-        while (($row = fgetcsv($csvFile)) !== false) {
-            if ($row !== [null]) {
-                $csvRows[] = array_combine($headers, $row);
-            }
+        $headers = fgetcsv($csvFile, escape: '');
+        if ($headers === false || $headers === [null]) {
+            throw new InvalidArgumentException(lang('CsvImport.unreadable'));
         }
 
+        $seen = [];
+        foreach ($headers as &$header) {
+            $header = trim((string) $header);
+            $header = $aliases[$header] ?? $header;
+            if ($header === '' || !mb_check_encoding($header, 'UTF-8')) {
+                throw new InvalidArgumentException(lang('CsvImport.invalid_header'));
+            }
+            if (isset($seen[$header])) {
+                throw new InvalidArgumentException(lang('CsvImport.duplicate_header', [$header]));
+            }
+            $seen[$header] = true;
+        }
+        unset($header);
+
+        $csvRows = [];
+        $rowNumber = 1;
+        while (($row = fgetcsv($csvFile, escape: '')) !== false) {
+            ++$rowNumber;
+            if ($row === [null]) {
+                continue;
+            }
+            if (count($row) !== count($headers) || !mb_check_encoding($row, 'UTF-8')) {
+                throw new InvalidArgumentException(lang('CsvImport.invalid_row', [$rowNumber]));
+            }
+            $csvRows[] = array_combine($headers, $row);
+        }
+
+        return $csvRows;
+    } finally {
         fclose($csvFile);
     }
-
-    return $csvRows;
 }
 
 function bomExists(mixed &$fileHandle): bool
@@ -98,9 +120,36 @@ function csvImportHasRequiredItemHeaders(array $csvRows, array $stockLocations, 
     }
 
     $templateHeaderLine = substr(generateImportItemsCsv($stockLocations, $attributeNames), 3);
-    $requiredHeaders = str_getcsv($templateHeaderLine, ',', '"', '\\');
 
+    $requiredHeaders = str_getcsv($templateHeaderLine, ',', '"', '');
     $presentHeaders = array_keys(reset($csvRows));
 
-    return empty(array_diff($requiredHeaders, $presentHeaders));
+    return empty(array_diff($requiredHeaders, $presentHeaders))
+        && empty(array_diff($presentHeaders, $requiredHeaders));
+}
+
+function customerImportHeaders(): array
+{
+    return [
+        'First Name', 'Last Name', 'Gender', 'Consent', 'Email', 'Phone Number', 'Address 1', 'Address 2',
+        'City', 'State', 'Zip', 'Country', 'Comments', 'Company', 'Account Number', 'Discount',
+        'Discount Type', 'Taxable'
+    ];
+}
+
+function readCustomerImportCsv(string $file): array
+{
+    $rows = get_csv_file($file, ['Phone' => 'Phone Number', 'Address2' => 'Address 2', 'Discount_Type' => 'Discount Type']);
+    $headers = customerImportHeaders();
+    $present = $rows === [] ? [] : array_keys($rows[0]);
+    if ($rows === [] || array_diff(['First Name', 'Last Name', 'Consent'], $present) !== []) {
+        throw new InvalidArgumentException(lang('CsvImport.required_customers'));
+    }
+    $unsupported = array_diff($present, $headers);
+    if ($unsupported !== []) {
+        throw new InvalidArgumentException(lang('CsvImport.unsupported_header', [implode(', ', $unsupported)]));
+    }
+
+    $defaults = array_fill_keys($headers, '');
+    return array_map(static fn (array $row): array => $row + $defaults, $rows);
 }
