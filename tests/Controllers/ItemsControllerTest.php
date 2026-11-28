@@ -2165,4 +2165,165 @@ class ItemsControllerTest extends CIUnitTestCase
     }
 
 
+    public function testPostDelete_ReportsSuccessAndPreservesHistoryForUnsoldItemStockedAtOneOfFourLocations(): void
+    {
+        $employeeId = $this->createItemsEmployee();
+        $this->loginAsItemsEmployee($employeeId);
+        $stockLocationId = $this->getDeletionStockLocationId();
+        $stock = [$stockLocationId => 5];
+        for ($i = 0; $i < 3; $i++) {
+            $location = ['location_name' => uniqid('Delete test '), 'deleted' => 0];
+            $this->assertTrue($this->stock_location->saveValue($location, NEW_ENTRY));
+            $stock[(int) $location['location_id']] = 0;
+        }
+        $itemId = $this->createItemForDeletion($stock, $employeeId);
+        $before = $this->getDeletionState($itemId);
+        $this->assertSame(0, $before['deleted']);
+        $this->assertSame($stock, $before['quantities']);
+        $this->assertSame(0, $before['sales']);
+        $this->assertCount(1, $before['history']);
+
+        $response = $this->post('/items/delete', ['ids' => [(string) $itemId]]);
+        $response->assertStatus(200);
+        $this->assertSame([
+            'success' => true,
+            'message' => lang('Items.successful_deleted') . ' 1 ' . lang('Items.one_or_multiple'),
+        ], json_decode($response->getJSON(), true, flags: JSON_THROW_ON_ERROR));
+
+        $this->assertSame([
+            'deleted' => 1,
+            'quantities' => array_fill_keys(array_keys($stock), 0),
+            'sales' => 0,
+            'history' => [...$before['history'], [$stockLocationId, -5, lang('Items.is_deleted')]],
+        ], $this->getDeletionState($itemId));
+    }
+
+    public function testPostDelete_AdjustsHistoryAtEveryStockedLocation(): void
+    {
+        $employeeId = $this->createItemsEmployee();
+        $this->loginAsItemsEmployee($employeeId);
+        $firstLocationId = $this->getDeletionStockLocationId();
+        $secondLocation = ['location_name' => uniqid('Delete stock '), 'deleted' => 0];
+        $this->assertTrue($this->stock_location->saveValue($secondLocation, NEW_ENTRY));
+        $secondLocationId = (int) $secondLocation['location_id'];
+        $itemId = $this->createItemForDeletion([$firstLocationId => 5, $secondLocationId => 7], $employeeId);
+        $before = $this->getDeletionState($itemId);
+
+        $response = $this->post('/items/delete', ['ids' => [(string) $itemId]]);
+        $response->assertStatus(200);
+        $this->assertTrue(json_decode($response->getJSON(), true, flags: JSON_THROW_ON_ERROR)['success']);
+
+        $after = $this->getDeletionState($itemId);
+        $this->assertSame(1, $after['deleted']);
+        $this->assertSame([$firstLocationId => 0, $secondLocationId => 0], $after['quantities']);
+        $this->assertSame($before['history'], array_slice($after['history'], 0, 2));
+        $this->assertEqualsCanonicalizing([
+            [$firstLocationId, -5, lang('Items.is_deleted')],
+            [$secondLocationId, -7, lang('Items.is_deleted')],
+        ], array_slice($after['history'], 2));
+    }
+
+    public function testPostDelete_RejectsMissingItemWithoutDeletingTheAvailableItem(): void
+    {
+        $employeeId = $this->createItemsEmployee();
+        $this->loginAsItemsEmployee($employeeId);
+        $itemId = $this->createItemForDeletion([$this->getDeletionStockLocationId() => 5], $employeeId);
+        $before = $this->getDeletionState($itemId);
+        $missingId = 2147483647;
+        $this->assertSame(0, $this->db->table('items')->where('item_id', $missingId)->countAllResults());
+
+        $response = $this->post('/items/delete', ['ids' => [(string) $itemId, (string) $missingId]]);
+        $response->assertStatus(200);
+        $this->assertSame([
+            'success' => false,
+            'message' => lang('ItemDeletion.failed'),
+        ], json_decode($response->getJSON(), true, flags: JSON_THROW_ON_ERROR));
+        $this->assertSame($before, $this->getDeletionState($itemId));
+    }
+
+    public function testPostDelete_RollsBackEntireBatchWhenAnInventoryWriteFails(): void
+    {
+        $employeeId = $this->createItemsEmployee();
+        $this->loginAsItemsEmployee($employeeId);
+        $locationId = $this->getDeletionStockLocationId();
+        $firstItemId = $this->createItemForDeletion([$locationId => 5], $employeeId);
+        $failingItemId = $this->createItemForDeletion([$locationId => 7], $employeeId);
+        $firstBefore = $this->getDeletionState($firstItemId);
+        $failingBefore = $this->getDeletionState($failingItemId);
+        $inventoryTable = $this->db->escapeIdentifiers($this->db->prefixTable('inventory'));
+        $trigger = 'test_reject_item_delete_adjustment';
+        $this->assertTrue($this->db->simpleQuery(
+            "CREATE TRIGGER $trigger BEFORE INSERT ON $inventoryTable FOR EACH ROW
+             BEGIN
+                 IF NEW.trans_items = $failingItemId THEN
+                     SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Test rejected the inventory adjustment';
+                 END IF;
+             END"
+        ));
+
+        try {
+            $response = $this->post('/items/delete', ['ids' => [(string) $firstItemId, (string) $failingItemId]]);
+            $response->assertStatus(200);
+            $this->assertSame([
+                'success' => false,
+                'message' => lang('ItemDeletion.failed'),
+            ], json_decode($response->getJSON(), true, flags: JSON_THROW_ON_ERROR));
+            $this->assertSame($firstBefore, $this->getDeletionState($firstItemId));
+            $this->assertSame($failingBefore, $this->getDeletionState($failingItemId));
+        } finally {
+            $this->db->simpleQuery("DROP TRIGGER IF EXISTS $trigger");
+            // The simulated SQL error leaves the shared PHPUnit connection's transaction status failed.
+            $this->db->resetTransStatus();
+        }
+    }
+
+    private function getDeletionStockLocationId(): int
+    {
+        $location = $this->db->table('stock_locations')->select('location_id')->where('deleted', 0)
+            ->orderBy('location_id')->get(1)->getRow();
+        $this->assertNotNull($location);
+
+        return (int) $location->location_id;
+    }
+
+    private function createItemForDeletion(array $stock, int $employeeId): int
+    {
+        $itemId = $this->createTestItem();
+        foreach ($stock as $locationId => $quantity) {
+            $this->assertTrue($this->db->table('item_quantities')->insert([
+                'item_id' => $itemId,
+                'location_id' => $locationId,
+                'quantity' => $quantity,
+            ]));
+            if ($quantity > 0) {
+                $this->assertTrue($this->db->table('inventory')->insert([
+                    'trans_items' => $itemId,
+                    'trans_user' => $employeeId,
+                    'trans_location' => $locationId,
+                    'trans_inventory' => $quantity,
+                    'trans_comment' => 'Opening stock for deletion test',
+                ]));
+            }
+        }
+
+        return $itemId;
+    }
+
+    private function getDeletionState(int $itemId): array
+    {
+        $item = $this->db->table('items')->where('item_id', $itemId)->get()->getRow();
+        $quantities = $this->db->table('item_quantities')->where('item_id', $itemId)
+            ->orderBy('location_id')->get()->getResultArray();
+        $history = $this->db->table('inventory')->where('trans_items', $itemId)
+            ->orderBy('trans_id')->get()->getResultArray();
+
+        return [
+            'deleted' => (int) $item->deleted,
+            'quantities' => array_map('intval', array_column($quantities, 'quantity', 'location_id')),
+            'sales' => $this->db->table('sales_items')->where('item_id', $itemId)->countAllResults(),
+            'history' => array_map(static fn (array $row): array => [
+                (int) $row['trans_location'], (int) $row['trans_inventory'], $row['trans_comment'],
+            ], $history),
+        ];
+    }
 }
