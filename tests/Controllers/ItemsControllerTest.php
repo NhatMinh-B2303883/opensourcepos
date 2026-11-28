@@ -16,6 +16,7 @@ use App\Models\Stock_location;
 use App\Models\Supplier;
 use Tests\Support\DatabaseBootstrapTrait;
 use Tests\Support\EmployeeFixtureTrait;
+use Tests\Support\ItemFixtureTrait;
 
 class ItemsControllerTest extends CIUnitTestCase
 {
@@ -23,6 +24,7 @@ class ItemsControllerTest extends CIUnitTestCase
     use DatabaseBootstrapTrait;
     use FeatureTestTrait;
     use EmployeeFixtureTrait;
+    use ItemFixtureTrait;
 
     protected $migrate = true;
     protected $migrateOnce = true;
@@ -1412,6 +1414,58 @@ class ItemsControllerTest extends CIUnitTestCase
         $csvLocationName = 'Warehouse';
         $isValid = in_array($csvLocationName, $allowedLocations);
         $this->assertTrue($isValid, 'Valid location name should pass validation');
+    }
+
+    public function testGetSearch_RespectsTwoGrantedLocationsAcrossSearchAndHistory(): void
+    {
+        $suffix = bin2hex(random_bytes(4));
+        $locations = [];
+        $itemId = $this->createTestItem();
+        foreach ([11, 23, 37] as $index => $quantity) {
+            $location = ['location_name' => 'FilterWarehouse' . $index . $suffix, 'deleted' => 0];
+            $this->assertTrue($this->stock_location->saveValue($location, NEW_ENTRY));
+            $locations[] = $location;
+            $id = (int) $location['location_id'];
+            $this->assertTrue($this->item_quantity->save_value([
+                'item_id' => $itemId, 'location_id' => $id, 'quantity' => $quantity
+            ], $itemId, $id));
+            $this->assertNotFalse($this->inventory->insert([
+                'trans_items' => $itemId,
+                'trans_location' => $id,
+                'trans_comment' => 'SCOPE-HISTORY-' . $index . '-' . $suffix,
+                'trans_inventory' => $quantity,
+                'trans_user' => 1
+            ]));
+        }
+
+        $personId = $this->createEmployee(grants: [
+            ['permission_id' => 'items', 'menu_group' => 'home'],
+            ['permission_id' => 'items_' . $locations[0]['location_name'], 'menu_group' => 'home'],
+            ['permission_id' => 'items_' . $locations[1]['location_name'], 'menu_group' => 'home']
+        ]);
+        $this->loginAsItemsEmployee($personId);
+
+        $barcode = rawurlencode($this->item->getInfo($itemId)->item_number);
+        $search = "/items/search?search={$barcode}&limit=10&offset=0&sort=items.name&order=asc&stock_location=";
+        foreach ([11, 23] as $index => $quantity) {
+            $response = $this->get($search . $locations[$index]['location_id']);
+            $response->assertOK();
+            $body = json_decode($response->getJSON(), true);
+            $this->assertSame(1, (int) $body['total']);
+            $this->assertSame($quantity, (int) $body['rows'][0]['quantity']);
+        }
+
+        $denied = $this->get($search . $locations[2]['location_id']);
+        $denied->assertStatus(403);
+        $deniedJson = json_decode($denied->getJSON(), true);
+        $this->assertFalse($deniedJson['success']);
+        $this->assertArrayNotHasKey('rows', $deniedJson);
+
+        $history = $this->get("/items/countDetails/{$itemId}");
+        $history->assertOK();
+        $this->assertStringContainsString('SCOPE-HISTORY-0-' . $suffix, $history->getBody());
+        $this->assertStringContainsString('SCOPE-HISTORY-1-' . $suffix, $history->getBody());
+        $this->assertStringNotContainsString('SCOPE-HISTORY-2-' . $suffix, $history->getBody());
     }
 
     public function testGetSearch_RejectsUnauthorizedStockLocation(): void

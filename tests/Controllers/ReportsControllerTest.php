@@ -5,8 +5,13 @@ namespace Tests\Controllers;
 use CodeIgniter\Test\CIUnitTestCase;
 use CodeIgniter\Test\DatabaseTestTrait;
 use CodeIgniter\Test\FeatureTestTrait;
+use CodeIgniter\Exceptions\PageNotFoundException;
 use App\Models\Employee;
+use App\Models\Item;
+use App\Models\Item_quantity;
+use App\Models\Stock_location;
 use Config\OSPOS;
+use Config\Services;
 use Tests\Support\DatabaseBootstrapTrait;
 
 /**
@@ -94,6 +99,86 @@ class ReportsControllerTest extends CIUnitTestCase
             'person_id'  => $personId,
             'menu_group' => 'home',
         ]);
+    }
+
+    public function testInventorySummary_RestrictsRowsAndTotalsToEmployeeLocations(): void
+    {
+        $suffix = bin2hex(random_bytes(4));
+        $locations = [];
+        $names = [];
+        foreach ([11, 23, 37] as $index => $quantity) {
+            $location = ['location_name' => 'ReportWarehouse' . $index . $suffix, 'deleted' => 0];
+            $this->assertTrue(model(Stock_location::class)->saveValue($location, NEW_ENTRY));
+            $id = (int) $location['location_id'];
+            $locations[] = $location;
+            $item = [
+                'item_id' => null,
+                'name' => 'ScopeProduct' . $index . $suffix,
+                'category' => 'Scope Test',
+                'cost_price' => '2.00',
+                'unit_price' => '4.00',
+                'deleted' => 0
+            ];
+            $this->assertTrue(model(Item::class)->save_value($item));
+            $names[] = $item['name'];
+            $itemId = (int) $item['item_id'];
+            $this->assertTrue(model(Item_quantity::class)->save_value([
+                'item_id' => $itemId, 'location_id' => $id, 'quantity' => $quantity
+            ], $itemId, $id));
+        }
+
+        $base = [
+            ['permission_id' => 'reports', 'menu_group' => 'home'],
+            ['permission_id' => 'reports_inventory', 'menu_group' => 'home']
+        ];
+
+        foreach ([0 => 0, 1 => 11, 2 => 34] as $count => $total) {
+            $grants = $base;
+            foreach (array_slice($locations, 0, $count) as $location) {
+                $grants[] = ['permission_id' => 'items_' . $location['location_name'], 'menu_group' => 'home'];
+            }
+            $this->loginAs($this->createNonAdminEmployee(['grants' => $grants]));
+
+            $response = $this->get('/reports/inventory_summary/all/all');
+            $response->assertOK();
+            $html = $response->getBody();
+            foreach ($names as $index => $name) {
+                if ($index < $count) {
+                    $this->assertStringContainsString($name, $html);
+                } else {
+                    $this->assertStringNotContainsString($name, $html);
+                }
+            }
+            $this->assertMatchesRegularExpression('/Total Quantity:\s*' . $total . '<\/div>/', $html);
+
+            try {
+                $forbidden = $this->get('/reports/inventory_summary/' . $locations[2]['location_id'] . '/all');
+                $forbidden->assertStatus(404);
+                $this->assertStringNotContainsString($names[2], $forbidden->getBody());
+            } catch (PageNotFoundException $error) {
+                $this->assertSame(404, $error->getCode());
+                $this->assertStringNotContainsString($names[2], $error->getMessage());
+            }
+        }
+
+        $this->loginAs(1);
+        $admin = $this->get('/reports/inventory_summary/all/all');
+        $admin->assertOK();
+        foreach ($names as $name) {
+            $this->assertStringContainsString($name, $admin->getBody());
+        }
+
+        Services::resetSingle('response');
+        $this->loginAs($this->createNonAdminEmployee(['grants' => [$base[0]]]));
+        $denied = $this->get('/reports/inventory_summary/all/all');
+        $denied->assertRedirect();
+        $this->assertStringNotContainsString($names[0], $denied->getBody());
+
+        Services::resetSingle('response');
+        $this->withSession(['person_id' => null]);
+        $guest = $this->get('/reports/inventory_summary/all/all');
+        $guest->assertRedirect();
+        $this->assertStringNotContainsString($names[0], $guest->getBody());
     }
 
     /**
