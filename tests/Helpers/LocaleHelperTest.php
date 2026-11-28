@@ -3,6 +3,7 @@
 namespace Tests\Helpers;
 
 use CodeIgniter\Test\CIUnitTestCase;
+use Config\Services;
 use Tests\Support\OsposConfigFixtureTrait;
 
 class LocaleHelperTest extends CIUnitTestCase
@@ -56,5 +57,36 @@ class LocaleHelperTest extends CIUnitTestCase
     public function testPartialDateReturnsFalse(): void
     {
         $this->assertFalse(isValidDate('2024-06'));
+    }
+
+    public function testGetLanguages_UsesEndonymsWithExistingKeys(): void
+    {
+        $languages = get_languages();
+        $this->assertCount(46, $languages);
+        $this->assertSame('Tiếng Việt', $languages['vi:vietnamese']);
+        $this->assertSame('Deutsch (Schweiz)', $languages['de-CH:german']);
+        $this->assertSame('简体中文', $languages['zh-Hans:simplified-chinese']);
+    }
+
+    public function testGetTimezones_LocalizesLabelsAndPreservesKeys(): void
+    {
+        $language = Services::language();
+        $originalLocale = $language->getLocale();
+
+        try {
+            $language->setLocale('en');
+            $english = get_timezones();
+            $language->setLocale('vi');
+            $vietnamese = get_timezones();
+            $language->setLocale('fr');
+
+            $this->assertCount(93, $english);
+            $this->assertSame(array_keys($english), array_keys($vietnamese));
+            $this->assertSame('(GMT+07:00) Bangkok, Hanoi, Jakarta', $english['Asia/Bangkok']);
+            $this->assertSame('(GMT+07:00) Bangkok, Hà Nội, Jakarta', $vietnamese['Asia/Bangkok']);
+            $this->assertSame($english, get_timezones());
+        } finally {
+            $language->setLocale($originalLocale);
+        }
     }
 }
