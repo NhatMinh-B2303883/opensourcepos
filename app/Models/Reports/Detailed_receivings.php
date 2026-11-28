@@ -55,7 +55,7 @@ class Detailed_receivings extends Report
      * @param string $receiving_id
      * @return array
      */
-    public function getDataByReceivingId(string $receiving_id): array
+    public function getDataByReceivingId(string $receiving_id, ?array $locationScope = null): ?array
     {
         $builder = $this->db->table('receivings_items_temp');
         $builder->select('receiving_id,
@@ -72,6 +72,7 @@ class Detailed_receivings extends Report
         $builder->join('people AS employee', 'receivings_items_temp.employee_id = employee.person_id');
         $builder->join('suppliers AS supplier', 'receivings_items_temp.supplier_id = supplier.person_id', 'left');
         $builder->where('receiving_id', $receiving_id);
+        $this->applyLocationScope($builder, 'item_location', ['location_scope' => $locationScope]);
         $builder->groupBy('receiving_id');
 
         return $builder->get()->getRowArray();
@@ -97,9 +98,7 @@ class Detailed_receivings extends Report
         $builder->join('people AS employee', 'receivings_items_temp.employee_id = employee.person_id');
         $builder->join('suppliers AS supplier', 'receivings_items_temp.supplier_id = supplier.person_id', 'left');
 
-        if ($inputs['location_id'] != 'all') {
-            $builder->where('item_location', $inputs['location_id']);
-        }
+        $this->applyLocationScope($builder, 'item_location', $inputs);
 
         if ($inputs['receiving_type'] == 'receiving') {    // TODO: These if statements should be replaced with a switch statement
             $builder->where('quantity_purchased >', 0);
@@ -143,6 +142,7 @@ class Detailed_receivings extends Report
 
             $builder->where('receivings_items_temp.receiving_id', $value['receiving_id']);
             $builder->groupBy('receivings_items_temp.receiving_id, receivings_items_temp.item_id');
+            $this->applyLocationScope($builder, 'item_location', $inputs);
             $data['details'][$key] = $builder->get()->getResultArray();
         }
 
@@ -158,9 +158,7 @@ class Detailed_receivings extends Report
         $builder = $this->db->table('receivings_items_temp');
         $builder->select('SUM(total) AS total');
 
-        if ($inputs['location_id'] != 'all') {
-            $builder->where('item_location', $inputs['location_id']);
-        }
+        $this->applyLocationScope($builder, 'item_location', $inputs);
 
         switch ($inputs['receiving_type']) {
             case 'receiving':

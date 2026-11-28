@@ -126,9 +126,7 @@ class Detailed_item_sales extends Report
                 break;
         }
 
-        if (($inputs['location_id'] ?? 'all') !== 'all') {
-            $builder->where('item_location', $inputs['location_id']);
-        }
+        $this->applyLocationScope($builder, 'item_location', $inputs);
 
         if (($inputs['discount_type'] ?? 'all') !== 'all') {
             $builder->where('discount_type', $inputs['discount_type']);

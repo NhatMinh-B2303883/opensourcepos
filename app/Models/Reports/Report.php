@@ -2,6 +2,7 @@
 
 namespace App\Models\Reports;
 
+use CodeIgniter\Database\BaseBuilder;
 use CodeIgniter\HTTP\Response;
 use CodeIgniter\Model;
 
@@ -16,6 +17,20 @@ abstract class Report extends Model
     public function __construct()
     {
         parent::__construct();
+    }
+
+    protected function applyLocationScope(BaseBuilder $builder, string $column, array $inputs): void
+    {
+        if (isset($inputs['location_scope'])) {
+            if ($inputs['location_scope'] === []) {
+                $builder->where('1 = 0', null, false);
+                return;
+            }
+
+            $builder->whereIn($column, $inputs['location_scope']);
+        } elseif (($inputs['location_id'] ?? 'all') !== 'all') {
+            $builder->where($column, $inputs['location_id']);
+        }
     }
 
     /**

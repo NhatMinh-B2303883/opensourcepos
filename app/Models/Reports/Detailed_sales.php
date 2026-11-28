@@ -68,7 +68,7 @@ class Detailed_sales extends Report
      * @param int $sale_id
      * @return array
      */
-    public function getDataBySaleId(int $sale_id): array
+    public function getDataBySaleId(int $sale_id, ?array $locationScope = null): ?array
     {
         $builder = $this->db->table('sales_items_temp');
         $builder->select('sale_id,
@@ -83,8 +83,10 @@ class Detailed_sales extends Report
             SUM(profit) AS profit,
             MAX(payment_type) AS payment_type,
             MAX(sale_status) AS sale_status,
-            comment');
+            MAX(comment) AS comment');
         $builder->where('sale_id', $sale_id);
+        $this->applyLocationScope($builder, 'item_location', ['location_scope' => $locationScope]);
+        $builder->groupBy('sale_id');
 
         return $builder->get()->getRowArray();
     }
@@ -119,9 +121,7 @@ class Detailed_sales extends Report
             MAX(payment_type) AS payment_type,
             MAX(comment) AS comment');
 
-        if ($inputs['location_id'] != 'all') {    // TODO: Duplicated code
-            $builder->where('item_location', $inputs['location_id']);
-        }
+        $this->applyLocationScope($builder, 'item_location', $inputs);
 
         switch ($inputs['sale_type']) {
             case 'complete':
@@ -198,6 +198,7 @@ class Detailed_sales extends Report
 
             $builder->groupBy('sales_items_temp.sale_id, sales_items_temp.item_id, sales_items_temp.sale_id');
             $builder->where('sales_items_temp.sale_id', $value['sale_id']);
+            $this->applyLocationScope($builder, 'item_location', $inputs);
             $data['details'][$key] = $builder->get()->getResultArray();
 
             $builder->select('used, earned');
@@ -218,9 +219,7 @@ class Detailed_sales extends Report
         $builder = $this->db->table('sales_items_temp');
         $builder->select('SUM(subtotal) AS subtotal, SUM(tax) AS tax, SUM(total) AS total, SUM(cost) AS cost, SUM(profit) AS profit');
 
-        if ($inputs['location_id'] != 'all') {    // TODO: Duplicated code
-            $builder->where('item_location', $inputs['location_id']);
-        }
+        $this->applyLocationScope($builder, 'item_location', $inputs);
 
         switch ($inputs['sale_type']) {
             case 'complete':

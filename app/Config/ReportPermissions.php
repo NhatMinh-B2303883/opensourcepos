@@ -22,6 +22,7 @@ class ReportPermissions extends BaseConfig
         'detailed_sales'            => 'reports_sales',
         'detailed_receivings'       => 'reports_receivings',
         'inventory_summary'         => 'reports_inventory',
+        'inventory_summary_input'   => 'reports_inventory',
         'inventory_low'             => 'reports_inventory',
         'specific_customers'        => 'reports_customers',
         'specific_customer_input'   => 'reports_customers',
@@ -47,6 +48,5 @@ class ReportPermissions extends BaseConfig
         'get_payment_type',
         'specific_discount_input',
         'get_sale_type_options',
-        'inventory_summary_input',
     ];
 }

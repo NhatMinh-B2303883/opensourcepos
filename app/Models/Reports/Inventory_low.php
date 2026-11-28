@@ -33,6 +33,9 @@ class Inventory_low extends Report
     public function getData(array $inputs): array
     {    // TODO: convert to using QueryBuilder. Use App/Models/Reports/Summary_taxes.php getData() as a reference template
         $item = model(Item::class);
+        $scope = $this->db->table('stock_locations')->select('location_id');
+        $this->applyLocationScope($scope, 'location_id', $inputs);
+        $locationQuery = $scope->getCompiledSelect();
         $query = $this->db->query("SELECT " . $item->get_item_name('name') . ",
             items.item_number,
             item_quantities.quantity,
@@ -45,6 +48,7 @@ class Inventory_low extends Report
             AND items.stock_type = 0
             AND item_quantities.quantity <= items.reorder_level
             AND stock_locations.deleted = 0
+            AND stock_locations.location_id IN ($locationQuery)
             ORDER BY items.name");
 
         return $query ? $query->getResultArray() : [];

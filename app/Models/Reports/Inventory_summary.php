@@ -65,9 +65,7 @@ class Inventory_summary extends Report
             $builder->where('item_quantities.quantity >', 0);
         }
 
-        if ($inputs['location_id'] != 'all') {
-            $builder->where('stock_locations.location_id', $inputs['location_id']);
-        }
+        $this->applyLocationScope($builder, 'stock_locations.location_id', $inputs);
 
         $builder->orderBy('items.name');
         $builder->orderBy('items.qty_per_pack');

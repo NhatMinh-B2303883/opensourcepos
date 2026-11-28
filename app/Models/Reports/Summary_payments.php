@@ -2,6 +2,7 @@
 
 namespace App\Models\Reports;
 
+use CodeIgniter\Database\BaseBuilder;
 use Config\OSPOS;
 
 class Summary_payments extends Summary_report
@@ -126,6 +127,26 @@ class Summary_payments extends Summary_report
         }
 
         return array_merge($sales, $separator, $payments);
+    }
+
+    protected function _where(array $inputs, BaseBuilder &$builder): void
+    {
+        $scope = $inputs['location_scope'] ?? null;
+        if ($scope !== null) {
+            $authorizedSales = $this->db->table('sales_items')->select('sale_id');
+            $this->applyLocationScope($authorizedSales, 'item_location', $inputs);
+            $builder->whereIn('sales.sale_id', $authorizedSales);
+
+            if ($scope !== []) {
+                // Payments belong to the whole sale. A partial sale has no defensible payment allocation.
+                $outsideScope = $this->db->table('sales_items')->select('sale_id')->whereNotIn('item_location', $scope);
+                $builder->whereNotIn('sales.sale_id', $outsideScope);
+            }
+        }
+
+        unset($inputs['location_scope']);
+        $inputs['location_id'] = 'all';
+        parent::_where($inputs, $builder);
     }
 
     /**

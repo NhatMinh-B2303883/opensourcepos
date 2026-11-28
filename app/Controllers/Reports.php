@@ -26,6 +26,7 @@ use App\Models\Reports\Summary_sales;
 use App\Models\Reports\Summary_sales_taxes;
 use App\Models\Reports\Summary_suppliers;
 use App\Models\Reports\Summary_taxes;
+use CodeIgniter\Exceptions\PageNotFoundException;
 use CodeIgniter\HTTP\Exceptions\RedirectException;
 use CodeIgniter\HTTP\ResponseInterface;
 use Config\OSPOS;
@@ -147,7 +148,8 @@ class Reports extends Secure_Controller
             'start_date'  => $start_date,
             'end_date'    => $end_date,
             'sale_type'   => $sale_type,
-            'location_id' => $location_id
+            'location_id' => $location_id,
+            'location_scope' => $this->reportLocationScope($location_id)
         ];
 
         $report_data = $this->summary_sales->getData($inputs);
@@ -194,7 +196,8 @@ class Reports extends Secure_Controller
             'start_date'  => $start_date,
             'end_date'    => $end_date,
             'sale_type'   => $sale_type,
-            'location_id' => $location_id
+            'location_id' => $location_id,
+            'location_scope' => $this->reportLocationScope($location_id)
         ];
 
         $report_data = $this->summary_categories->getData($inputs);
@@ -277,7 +280,8 @@ class Reports extends Secure_Controller
             'start_date'  => $start_date,
             'end_date'    => $end_date,
             'sale_type'   => $sale_type,
-            'location_id' => $location_id
+            'location_id' => $location_id,
+            'location_scope' => $this->reportLocationScope($location_id)
         ];
 
         $report_data = $this->summary_customers->getData($inputs);
@@ -325,7 +329,8 @@ class Reports extends Secure_Controller
             'start_date'  => $start_date,
             'end_date'    => $end_date,
             'sale_type'   => $sale_type,
-            'location_id' => $location_id
+            'location_id' => $location_id,
+            'location_scope' => $this->reportLocationScope($location_id)
         ];
 
         $report_data = $this->summary_suppliers->getData($inputs);
@@ -371,7 +376,8 @@ class Reports extends Secure_Controller
             'start_date'  => $start_date,
             'end_date'    => $end_date,
             'sale_type'   => $sale_type,
-            'location_id' => $location_id
+            'location_id' => $location_id,
+            'location_scope' => $this->reportLocationScope($location_id)
         ];
 
         $report_data = $this->summary_items->getData($inputs);
@@ -421,7 +427,8 @@ class Reports extends Secure_Controller
             'start_date'  => $start_date,
             'end_date'    => $end_date,
             'sale_type'   => $sale_type,
-            'location_id' => $location_id
+            'location_id' => $location_id,
+            'location_scope' => $this->reportLocationScope($location_id)
         ];
 
         $report_data = $this->summary_employees->getData($inputs);
@@ -469,7 +476,8 @@ class Reports extends Secure_Controller
             'start_date'  => $start_date,
             'end_date'    => $end_date,
             'sale_type'   => $sale_type,
-            'location_id' => $location_id
+            'location_id' => $location_id,
+            'location_scope' => $this->reportLocationScope($location_id)
         ];
 
         $report_data = $this->summary_taxes->getData($inputs);
@@ -511,7 +519,8 @@ class Reports extends Secure_Controller
             'start_date'  => $start_date,
             'end_date'    => $end_date,
             'sale_type'   => $sale_type,
-            'location_id' => $location_id
+            'location_id' => $location_id,
+            'location_scope' => $this->reportLocationScope($location_id)
         ];
 
         $report_data = $this->summary_sales_taxes->getData($inputs);
@@ -572,6 +581,7 @@ class Reports extends Secure_Controller
             'end_date'      => $end_date,
             'sale_type'     => $sale_type,
             'location_id'   => $location_id,
+            'location_scope' => $this->reportLocationScope($location_id),
             'discount_type' => $discount_type
         ];
 
@@ -610,7 +620,8 @@ class Reports extends Secure_Controller
             'start_date'  => $start_date,
             'end_date'    => $end_date,
             'sale_type'   => 'complete',
-            'location_id' => 'all'
+            'location_id' => 'all',
+            'location_scope' => $this->reportLocationScope('all')
         ];
 
         $report_data = $this->summary_payments->getData($inputs);
@@ -803,7 +814,8 @@ class Reports extends Secure_Controller
             'start_date'  => $start_date,
             'end_date'    => $end_date,
             'sale_type'   => $sale_type,
-            'location_id' => $location_id
+            'location_id' => $location_id,
+            'location_scope' => $this->reportLocationScope($location_id)
         ];
 
         $report_data = $this->summary_sales->getData($inputs);
@@ -849,7 +861,8 @@ class Reports extends Secure_Controller
             'start_date'  => $start_date,
             'end_date'    => $end_date,
             'sale_type'   => $sale_type,
-            'location_id' => $location_id
+            'location_id' => $location_id,
+            'location_scope' => $this->reportLocationScope($location_id)
         ];
 
 
@@ -896,7 +909,8 @@ class Reports extends Secure_Controller
             'start_date'  => $start_date,
             'end_date'    => $end_date,
             'sale_type'   => $sale_type,
-            'location_id' => $location_id
+            'location_id' => $location_id,
+            'location_scope' => $this->reportLocationScope($location_id)
         ];
 
         $report_data = $this->summary_categories->getData($inputs);
@@ -939,7 +953,8 @@ class Reports extends Secure_Controller
             'start_date'  => $start_date,
             'end_date'    => $end_date,
             'sale_type'   => $sale_type,
-            'location_id' => $location_id
+            'location_id' => $location_id,
+            'location_scope' => $this->reportLocationScope($location_id)
         ];
 
 
@@ -984,7 +999,8 @@ class Reports extends Secure_Controller
             'start_date'  => $start_date,
             'end_date'    => $end_date,
             'sale_type'   => $sale_type,
-            'location_id' => $location_id
+            'location_id' => $location_id,
+            'location_scope' => $this->reportLocationScope($location_id)
         ];
 
         $report_data = $this->summary_employees->getData($inputs);
@@ -1028,7 +1044,8 @@ class Reports extends Secure_Controller
             'start_date'  => $start_date,
             'end_date'    => $end_date,
             'sale_type'   => $sale_type,
-            'location_id' => $location_id
+            'location_id' => $location_id,
+            'location_scope' => $this->reportLocationScope($location_id)
         ];
 
         $report_data = $this->summary_taxes->getData($inputs);
@@ -1072,7 +1089,8 @@ class Reports extends Secure_Controller
             'start_date'  => $start_date,
             'end_date'    => $end_date,
             'sale_type'   => $sale_type,
-            'location_id' => $location_id
+            'location_id' => $location_id,
+            'location_scope' => $this->reportLocationScope($location_id)
         ];
 
         $report_data = $this->summary_sales_taxes->getData($inputs);
@@ -1116,7 +1134,8 @@ class Reports extends Secure_Controller
             'start_date'  => $start_date,
             'end_date'    => $end_date,
             'sale_type'   => $sale_type,
-            'location_id' => $location_id
+            'location_id' => $location_id,
+            'location_scope' => $this->reportLocationScope($location_id)
         ];
 
         $report_data = $this->summary_customers->getData($inputs);
@@ -1165,6 +1184,7 @@ class Reports extends Secure_Controller
             'end_date'      => $end_date,
             'sale_type'     => $sale_type,
             'location_id'   => $location_id,
+            'location_scope' => $this->reportLocationScope($location_id),
             'discount_type' => $discount_type
         ];
 
@@ -1211,7 +1231,8 @@ class Reports extends Secure_Controller
             'start_date'  => $start_date,
             'end_date'    => $end_date,
             'sale_type'   => $sale_type,
-            'location_id' => $location_id
+            'location_id' => $location_id,
+            'location_scope' => $this->reportLocationScope($location_id)
         ];
 
         $report_data = $this->summary_payments->getData($inputs);
@@ -1659,7 +1680,10 @@ class Reports extends Secure_Controller
 
         $this->detailed_sales->create($inputs);
 
-        $report_data = $this->detailed_sales->getDataBySaleId($sale_id);
+        $report_data = $this->detailed_sales->getDataBySaleId((int) $sale_id, $this->reportLocationScope('all'));
+        if ($report_data === null) {
+            return $this->response->setStatusCode(404)->setJSON([]);
+        }
 
         if ($report_data['sale_status'] == CANCELED) {
             $button_key = 'data-btn-restore';
@@ -1812,6 +1836,7 @@ class Reports extends Secure_Controller
             'end_date'       => $end_date,
             'sale_type'      => $sale_type,
             'location_id'    => $location_id,
+            'location_scope' => $this->reportLocationScope($location_id),
             'definition_ids' => array_keys($definition_names)
         ];
 
@@ -1926,6 +1951,7 @@ class Reports extends Secure_Controller
             'end_date'      => $endDate,
             'sale_type'     => $saleType,
             'location_id'   => $locationId,
+            'location_scope' => $this->reportLocationScope($locationId),
             'discount_type' => $discountType
         ];
 
@@ -1982,7 +2008,10 @@ class Reports extends Secure_Controller
 
         $this->detailed_receivings->create($inputs);
 
-        $report_data = $this->detailed_receivings->getDataByReceivingId($receiving_id);
+        $report_data = $this->detailed_receivings->getDataByReceivingId((string) $receiving_id, $this->reportLocationScope('all', 'receivings'));
+        if ($report_data === null) {
+            return $this->response->setStatusCode(404)->setJSON([]);
+        }
 
         $summary_data = [
             'receiving_id'   => $report_data['receiving_id'],
@@ -2022,7 +2051,7 @@ class Reports extends Secure_Controller
 
         $definition_names = $this->attribute->getDefinitionsByFlags(attribute::SHOW_IN_RECEIVINGS, true);
 
-        $inputs = ['start_date' => $start_date, 'end_date' => $end_date, 'receiving_type' => $receiving_type, 'location_id' => $location_id, 'definition_ids' => array_keys($definition_names)];
+        $inputs = ['start_date' => $start_date, 'end_date' => $end_date, 'receiving_type' => $receiving_type, 'location_id' => $location_id, 'location_scope' => $this->reportLocationScope($location_id, 'receivings'), 'definition_ids' => array_keys($definition_names)];
 
         $this->detailed_receivings->create($inputs);
 
@@ -2105,7 +2134,7 @@ class Reports extends Secure_Controller
     {
         $this->clearCache();
 
-        $inputs = [];
+        $inputs = ['location_scope' => $this->reportLocationScope('all', 'items')];
 
         $inventory_low = model(Inventory_low::class);
 
@@ -2162,7 +2191,7 @@ class Reports extends Secure_Controller
     {
         $this->clearCache();
 
-        $inputs = ['location_id' => $location_id, 'item_count' => $item_count];
+        $inputs = ['location_id' => $location_id, 'location_scope' => $this->reportLocationScope($location_id, 'items'), 'item_count' => $item_count];
 
         $report_data = $this->inventory_summary->getData($inputs);
 
@@ -2191,6 +2220,21 @@ class Reports extends Secure_Controller
         ];
 
         return view('reports/tabular', $data);
+    }
+
+    private function reportLocationScope(string $selection, string $module = 'sales'): array
+    {
+        $allowed = $this->stock_location->get_allowed_locations($module);
+
+        if ($selection === 'all') {
+            return array_map('intval', array_keys($allowed));
+        }
+
+        if (!array_key_exists($selection, $allowed)) {
+            throw PageNotFoundException::forPageNotFound();
+        }
+
+        return [(int) $selection];
     }
 
     /**
