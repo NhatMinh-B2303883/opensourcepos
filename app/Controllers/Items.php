@@ -1229,11 +1229,11 @@ class Items extends Secure_Controller
     {
         $items_to_delete = $this->request->getPost('ids');
 
-        if ($this->item->delete_list($items_to_delete)) {
+        if (is_array($items_to_delete) && $this->item->delete_list($items_to_delete)) {
             $message = lang('Items.successful_deleted') . ' ' . count($items_to_delete) . ' ' . lang('Items.one_or_multiple');
             return $this->response->setJSON(['success' => true, 'message' => $message]);
         } else {
-            return $this->response->setJSON(['success' => false, 'message' => lang('Items.cannot_be_deleted')]);
+            return $this->response->setJSON(['success' => false, 'message' => lang('ItemDeletion.failed')]);
         }
     }
 

@@ -827,22 +827,7 @@ class Item extends Model
      */
     public function delete($item_id = null, bool $purge = false): bool
     {
-        $this->db->transStart();
-
-        // Set to 0 quantities
-        $item_quantity = model(Item_quantity::class);
-        $item_quantity->reset_quantity($item_id);
-
-        $builder = $this->db->table('items');
-        $builder->where('item_id', $item_id);
-        $builder->update(['deleted' => 1]);
-
-        $inventory = model(Inventory::class);
-        $inventory->reset_quantity($item_id);
-
-        $this->db->transComplete();
-
-        return $this->db->transStatus();
+        return $this->delete_list([$item_id]);
     }
 
     /**
@@ -861,26 +846,47 @@ class Item extends Model
      */
     public function delete_list(array $item_ids): bool
     {
-        // Run these queries as a transaction, we want to make sure we do all or nothing
-        $this->db->transStart();
-
-        // Set to 0 quantities
-        $item_quantity = model(Item_quantity::class);
-        $item_quantity->reset_quantity_list($item_ids);
-
-        $builder = $this->db->table('items');
-        $builder->whereIn('item_id', $item_ids);
-        $builder->update(['deleted' => 1]);
-
-        $inventory = model(Inventory::class);
-
+        $ids = [];
         foreach ($item_ids as $item_id) {
-            $inventory->reset_quantity($item_id);
+            if (!is_int($item_id) && !is_string($item_id)) {
+                return false;
+            }
+            $id = filter_var($item_id, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+            if ($id === false || isset($ids[$id])) {
+                return false;
+            }
+            $ids[$id] = $id;
         }
 
-        $this->db->transComplete();
+        if ($ids === [] || !$this->db->transStart()) {
+            return false;
+        }
 
-        return $this->db->transStatus();
+        // Only active items count as deleted. A stale selection rolls back the whole batch.
+        $updated = $this->db->table('items')
+            ->whereIn('item_id', array_values($ids))
+            ->where('deleted', 0)
+            ->update(['deleted' => 1]);
+        if (!$updated || $this->db->affectedRows() !== count($ids)) {
+            $this->db->transRollback();
+            return false;
+        }
+
+        $item_quantity = model(Item_quantity::class);
+        if (!$item_quantity->reset_quantity_list(array_values($ids))) {
+            $this->db->transRollback();
+            return false;
+        }
+
+        $inventory = model(Inventory::class);
+        foreach ($ids as $id) {
+            if (!$inventory->reset_quantity($id)) {
+                $this->db->transRollback();
+                return false;
+            }
+        }
+
+        return $this->db->transComplete();
     }
 
     /**

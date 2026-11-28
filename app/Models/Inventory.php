@@ -62,26 +62,24 @@ class Inventory extends Model
 
     /**
      * @param int $item_id ID number for the item to have quantity reset.
-     * @return bool|int|string The row id of the inventory table on insert or false on failure
+     * @return bool Whether all positive location balances were adjusted
      */
-    public function reset_quantity(int $item_id): bool|int|string
+    public function reset_quantity(int $item_id): bool
     {
-        $inventory_sums = $this->get_inventory_sum($item_id);
-        foreach ($inventory_sums as $inventory_sum) {
+        $adjustments = [];
+        foreach ($this->get_inventory_sum($item_id) as $inventory_sum) {
             if ($inventory_sum['sum'] > 0) {
-                $employee = model(Employee::class);
-
-                return $this->insert([
+                $adjustments[] = [
                     'trans_inventory' => -1 * $inventory_sum['sum'],
                     'trans_items'     => $item_id,
                     'trans_location'  => $inventory_sum['location_id'],
                     'trans_comment'   => lang('Items.is_deleted'),
-                    'trans_user'      => $employee->get_logged_in_employee_info()->person_id
-                ]);
+                    'trans_user'      => model(Employee::class)->get_logged_in_employee_info()->person_id
+                ];
             }
         }
 
-        return true;
+        return $adjustments === [] || $this->insertBatch($adjustments) === count($adjustments);
     }
 
     /**
