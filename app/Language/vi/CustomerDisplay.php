@@ -1,12 +1,12 @@
 <?php
 
 return [
-    'title' => 'Màn hình khách hàng',
-    'waiting' => 'Đang chờ quầy thu ngân',
-    'idle' => 'Sẵn sàng phục vụ khách tiếp theo',
-    'active' => 'Đang thực hiện giao dịch',
-    'paid' => 'Đã nhận thanh toán',
-    'completed' => 'Giao dịch hoàn tất',
+    'active'    => 'Đang thực hiện giao dịch',
     'cancelled' => 'Giao dịch đã hủy',
-    'suspended' => 'Giao dịch đang tạm giữ'
+    'completed' => 'Giao dịch hoàn tất',
+    'idle'      => 'Sẵn sàng phục vụ khách tiếp theo',
+    'paid'      => 'Đã nhận thanh toán',
+    'suspended' => 'Giao dịch đang tạm giữ',
+    'title'     => 'Màn hình khách hàng',
+    'waiting'   => 'Đang chờ quầy thu ngân',
 ];

@@ -1,12 +1,12 @@
 <?php
 
 return [
-    'title' => 'Customer display',
-    'waiting' => 'Waiting for the register',
-    'idle' => 'Ready for the next customer',
-    'active' => 'Transaction in progress',
-    'paid' => 'Payment received',
-    'completed' => 'Transaction complete',
+    'active'    => 'Transaction in progress',
     'cancelled' => 'Transaction cancelled',
-    'suspended' => 'Transaction on hold'
+    'completed' => 'Transaction complete',
+    'idle'      => 'Ready for the next customer',
+    'paid'      => 'Payment received',
+    'suspended' => 'Transaction on hold',
+    'title'     => 'Customer display',
+    'waiting'   => 'Waiting for the register',
 ];
