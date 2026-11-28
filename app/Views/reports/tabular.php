@@ -34,9 +34,9 @@
 <div id="report_summary">
     <?php
     foreach ($summary_data as $name => $value) {
-        if ($name == "total_quantity") {
+        if (in_array($name, ['total_quantity', 'inventory_opening_quantity', 'inventory_movement_quantity'], true)) {
             ?>
-            <div class="summary_row"><?= lang("Reports.$name") . ": " . esc($value) ?></div>
+            <div class="summary_row"><?= lang("Reports.$name") . ": " . to_quantity_decimals($value) ?></div>
         <?php } else { ?>
             <div class="summary_row"><?= lang("Reports.$name") . ': ' . to_currency($value) ?></div>
             <?php

@@ -32,6 +32,7 @@ use CodeIgniter\HTTP\ResponseInterface;
 use Config\OSPOS;
 use Config\ReportPermissions;
 use Config\Services;
+use DateTimeImmutable;
 
 class Reports extends Secure_Controller
 {
@@ -2187,17 +2188,30 @@ class Reports extends Secure_Controller
      * @param string $item_count
      * @return string
      */
-    public function inventory_summary(string $location_id = 'all', string $item_count = 'all'): string
+    public function inventory_summary(string $location_id = 'all', string $item_count = 'all'): ResponseInterface|string
     {
         $this->clearCache();
 
         $inputs = ['location_id' => $location_id, 'location_scope' => $this->reportLocationScope($location_id, 'items'), 'item_count' => $item_count];
+        $fromDate = $this->request->getGet('from_date');
+        $toDate = $this->request->getGet('to_date');
+        $historical = ($fromDate !== null && $fromDate !== '') || ($toDate !== null && $toDate !== '');
+        if ($historical) {
+            $from = $this->inventoryReportDate($fromDate);
+            $to = $this->inventoryReportDate($toDate);
+            if ($from === null || $to === null || $from > $to) {
+                return $this->response->setStatusCode(400)->setBody(esc(lang('Reports.inventory_invalid_dates')));
+            }
+
+            $inputs['from_date'] = $from->format('Y-m-d H:i:s');
+            $inputs['to_exclusive'] = $to->modify('+1 day')->format('Y-m-d H:i:s');
+        }
 
         $report_data = $this->inventory_summary->getData($inputs);
 
         $tabular_data = [];
         foreach ($report_data as $row) {
-            $tabular_data[] = [
+            $itemRow = [
                 'item_name'         => $row['name'],
                 'item_number'       => $row['item_number'],
                 'category'          => $row['category'],
@@ -2209,17 +2223,32 @@ class Reports extends Secure_Controller
                 'unit_price'        => to_currency($row['unit_price']),
                 'subtotal'          => to_currency($row['sub_total_value'])
             ];
+            if ($historical) {
+                $itemRow['opening_quantity'] = to_quantity_decimals($row['opening_quantity']);
+                $itemRow['movement_quantity'] = to_quantity_decimals($row['movement_quantity']);
+            }
+            $tabular_data[] = $itemRow;
         }
 
         $data = [
             'title'        => lang('Reports.inventory_summary_report'),
-            'subtitle'     => '',
-            'headers'      => $this->inventory_summary->getDataColumns(),
+            'subtitle'     => $historical ? lang('Reports.inventory_period', [$fromDate, $toDate]) : '',
+            'headers'      => $this->inventory_summary->getDataColumns($historical),
             'data'         => $tabular_data,
-            'summary_data' => $this->inventory_summary->getSummaryData($report_data)
+            'summary_data' => $this->inventory_summary->getSummaryData($report_data, $historical)
         ];
 
         return view('reports/tabular', $data);
+    }
+
+    private function inventoryReportDate(mixed $value): ?DateTimeImmutable
+    {
+        if (!is_string($value) || !preg_match('/^\d{4}-\d{2}-\d{2}$/D', $value)) {
+            return null;
+        }
+
+        $date = DateTimeImmutable::createFromFormat('!Y-m-d', $value);
+        return $date !== false && $date->format('Y-m-d') === $value ? $date : null;
     }
 
     private function reportLocationScope(string $selection, string $module = 'sales'): array

@@ -35,6 +35,16 @@ if (isset($error)) {
         </div>
     </div>
 
+    <div class="form-group form-group-sm">
+        <?= form_label(lang('Reports.inventory_from_date'), 'from_date', ['class' => 'control-label col-2']) ?>
+        <div class="col-3">
+            <input type="date" id="from_date" name="from_date" class="form-control">
+        </div>
+        <?= form_label(lang('Reports.inventory_to_date'), 'to_date', ['class' => 'control-label col-2']) ?>
+        <div class="col-3">
+            <input type="date" id="to_date" name="to_date" class="form-control">
+        </div>
+    </div>
     <?php
     echo form_button([
         'name'    => 'generate_report',
@@ -50,7 +60,16 @@ if (isset($error)) {
 <script type="text/javascript">
     $(document).ready(function() {
         $("#generate_report").click(function() {
-            window.location = [window.location, $("#location_id").val(), $("#item_count").val()].join("/");
+            const base = <?= json_encode(site_url('reports/inventory_summary'), JSON_HEX_TAG) ?>;
+            const selection = [$("#location_id").val(), $("#item_count").val()].map(encodeURIComponent);
+            const report = new URL([base, ...selection].join("/"));
+            const from = $("#from_date").val();
+            const to = $("#to_date").val();
+            if (from || to) {
+                report.searchParams.set("from_date", from);
+                report.searchParams.set("to_date", to);
+            }
+            window.location.assign(report);
         });
     });
 </script>
