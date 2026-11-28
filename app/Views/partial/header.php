@@ -16,12 +16,19 @@ $request = Services::request();
 
 <head>
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <base href="<?= base_url() ?>">
     <title><?= esc($config['company']) . ' | ' . lang('Common.powered_by', ['app' => 'OSPOS', 'version' => esc(config('App')->application_version)]) ?></title>
     <meta name="robots" content="noindex, nofollow">
     <link rel="shortcut icon" type="image/x-icon" href="images/favicon.ico">
-    <?php $theme = (empty($config['theme']) ? 'flatly' : esc($config['theme'])); ?>
-    <link rel="stylesheet" href="resources/bootswatch/<?= "$theme" ?>/bootstrap.min.css">
+    <?php
+    $theme = $config['theme'] ?? '';
+    if (!preg_match('/^[a-z0-9-]+$/D', $theme) || !is_file(FCPATH . "resources/bootswatch5/$theme/bootstrap.min.css")) {
+        $theme = 'flatly';
+    }
+    ?>
+    <link rel="stylesheet" href="resources/bootswatch5/<?= esc($theme, 'attr') ?>/bootstrap.min.css">
+    <link rel="stylesheet" href="resources/bootstrap-icons/bootstrap-icons.min.css">
 
     <?php if (ENVIRONMENT == 'development' || get_cookie('debug') == 'true' || $request->getGet('debug') == 'true') : ?>
         <!-- inject:debug:css -->
@@ -52,12 +59,12 @@ $request = Services::request();
 <body>
     <div class="wrapper">
         <div class="topbar">
-            <div class="container">
-                <div class="navbar-left">
+            <div class="container d-flex align-items-center justify-content-between gap-2 flex-wrap">
+                <div>
                     <div id="liveclock"><?= date($config['dateformat'] . ' ' . $config['timeformat']) ?></div>
                 </div>
 
-                <div class="navbar-right" style="margin: 0;">
+                <div class="order-md-3">
                     <?= anchor("home/changePassword/{$user_info->person_id}", esc(html_entity_decode("{$user_info->first_name} {$user_info->last_name}", ENT_QUOTES | ENT_HTML5, 'UTF-8')), ['class' => 'modal-dlg', 'data-btn-submit' => lang('Common.submit'), 'title' => lang('Employees.change_password')]) ?>
                     <span>&nbsp;|&nbsp;</span>
                     <?= form_open('home/logout', ['id' => 'logout_form', 'style' => 'display: inline;']) ?>
@@ -65,30 +72,25 @@ $request = Services::request();
                     <?= form_close() ?>
                 </div>
 
-                <div class="navbar-center" style="text-align: center;">
+                <div class="text-center">
                     <strong><?= esc($config['company']) ?></strong>
                 </div>
             </div>
         </div>
 
-        <div class="navbar navbar-default" role="navigation">
+        <nav class="navbar navbar-expand-lg bg-primary" data-bs-theme="dark" aria-label="OSPOS">
             <div class="container">
-                <div class="navbar-header">
-                    <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target=".navbar-collapse">
-                        <span class="sr-only">Toggle navigation</span>
-                        <span class="icon-bar"></span>
-                        <span class="icon-bar"></span>
-                        <span class="icon-bar"></span>
-                    </button>
+                <a class="navbar-brand" href="<?= site_url() ?>">OSPOS</a>
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#module-navigation"
+                        aria-controls="module-navigation" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
 
-                    <a class="navbar-brand hidden-sm" href="<?= site_url() ?>">OSPOS</a>
-                </div>
-
-                <div class="navbar-collapse collapse">
-                    <ul class="nav navbar-nav navbar-right">
+                <div id="module-navigation" class="collapse navbar-collapse">
+                    <ul class="navbar-nav ms-auto flex-wrap">
                         <?php foreach ($allowed_modules as $module): ?>
-                            <li class="<?= $module->module_id == $request->getUri()->getSegment(1) ? 'active' : '' ?>">
-                                <a href="<?= base_url($module->module_id) ?>" title="<?= lang("Module.$module->module_id") ?>" class="menu-icon">
+                            <li class="<?= $module->module_id == $request->getUri()->getSegment(1) ? 'nav-item active' : 'nav-item' ?>">
+                                <a href="<?= base_url($module->module_id) ?>" title="<?= lang("Module.$module->module_id") ?>" class="menu-icon nav-link">
                                     <img src="<?= base_url("images/menubar/$module->module_id.svg") ?>" style="border: none;" alt="Module Icon"><br>
                                     <?= lang('Module.' . $module->module_id) ?>
                                 </a>
@@ -97,7 +99,7 @@ $request = Services::request();
                     </ul>
                 </div>
             </div>
-        </div>
+        </nav>
 
         <div class="container">
             <div class="row">

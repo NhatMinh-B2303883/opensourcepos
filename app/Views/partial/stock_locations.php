@@ -14,8 +14,8 @@ foreach ($stock_locations as $location => $locationData) {
 ?>
 
     <div class="form-group form-group-sm stock_location_row" data-location-id="<?= esc($locationId) ?>" style="<?= $locationData['deleted'] ? 'display: none;' : 'display: block;' ?>">
-        <span class="drag_handle glyphicon glyphicon-resize-vertical col-xs-1" style="cursor: move; padding-top: 0.5em;"></span>
-        <div class="col-xs-1 text-center">
+        <span class="drag_handle bi bi-arrows-expand col-1" style="cursor: move; padding-top: 0.5em;"></span>
+        <div class="col-1 text-center">
             <?= form_radio([
                 'name'      => 'stock_location_default',
                 'value'     => $locationId,
@@ -24,8 +24,8 @@ foreach ($stock_locations as $location => $locationData) {
                 'aria-label' => lang('Config.stock_location_default')
             ]) ?>
         </div>
-        <?= form_label(lang('Config.stock_location') . " $i", "stock_location_$i", ['class' => 'required control-label col-xs-2']) ?>
-        <div class="col-xs-2">
+        <?= form_label(lang('Config.stock_location') . " $i", "stock_location_$i", ['class' => 'required control-label col-2']) ?>
+        <div class="col-2">
             <?php $formData = [
                 'name'  => "stock_location[$locationId]",
                 'id'    => "stock_location_$i",
@@ -36,9 +36,9 @@ foreach ($stock_locations as $location => $locationData) {
             echo form_input($formData);
             ?>
         </div>
-        <span class="add_stock_location glyphicon glyphicon-plus" style="padding-top: 0.5em;"></span>
+        <span class="add_stock_location bi bi-plus-lg" style="padding-top: 0.5em;"></span>
         <span>&nbsp;&nbsp;</span>
-        <span class="remove_stock_location glyphicon glyphicon-minus" style="padding-top: 0.5em;"></span>
+        <span class="remove_stock_location bi bi-dash" style="padding-top: 0.5em;"></span>
         <div class="clearfix"></div>
     </div>
 

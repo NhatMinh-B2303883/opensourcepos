@@ -1358,7 +1358,7 @@ class Reports extends Secure_Controller
                 'comment'       => $row['comment'],
                 'edit'          => anchor(
                     'sales/edit/' . $row['sale_id'],
-                    '<span class="glyphicon glyphicon-edit"></span>',
+                    '<span class="bi bi-pencil-square"></span>',
                     [
                         'class'           => 'modal-dlg print_hide',
                         $button_key       => $button_label,
@@ -1485,7 +1485,7 @@ class Reports extends Secure_Controller
                 'comment'       => $row['comment'],
                 'edit'          => anchor(
                     'sales/edit/' . $row['sale_id'],
-                    '<span class="glyphicon glyphicon-edit"></span>',
+                    '<span class="bi bi-pencil-square"></span>',
                     [
                         'class'           => 'modal-dlg print_hide',
                         $button_key       => $button_label,
@@ -1617,7 +1617,7 @@ class Reports extends Secure_Controller
                 'comment'       => $row['comment'],
                 'edit'          => anchor(
                     'sales/edit/' . $row['sale_id'],
-                    '<span class="glyphicon glyphicon-edit"></span>',
+                    '<span class="bi bi-pencil-square"></span>',
                     [
                         'class'           => 'modal-dlg print_hide',
                         $button_key       => $button_label,
@@ -1708,7 +1708,7 @@ class Reports extends Secure_Controller
             'comment'       => $report_data['comment'],
             'edit'          => anchor(
                 'sales/edit/' . $report_data['sale_id'],
-                '<span class="glyphicon glyphicon-edit"></span>',
+                '<span class="bi bi-pencil-square"></span>',
                 [
                     'class'           => 'modal-dlg print_hide',
                     $button_key       => $button_label,
@@ -1885,7 +1885,7 @@ class Reports extends Secure_Controller
                 'comment'       => $row['comment'],
                 'edit'          => anchor(
                     'sales/edit/' . $row['sale_id'],
-                    '<span class="glyphicon glyphicon-edit"></span>',
+                    '<span class="bi bi-pencil-square"></span>',
                     [
                         'class'           => 'modal-dlg print_hide',
                         $button_key       => $button_label,
@@ -2025,7 +2025,7 @@ class Reports extends Secure_Controller
             'comment'        => $report_data['comment'],
             'edit'           => anchor(
                 'receivings/edit/' . $report_data['receiving_id'],
-                '<span class="glyphicon glyphicon-edit"></span>',
+                '<span class="bi bi-pencil-square"></span>',
                 [
                     'class'           => 'modal-dlg print_hide',
                     'data-btn-submit' => lang('Common.submit'),
@@ -2085,7 +2085,7 @@ class Reports extends Secure_Controller
                 'comment'        => $row['comment'],
                 'edit'           => anchor(
                     'receivings/edit/' . $row['receiving_id'],
-                    '<span class="glyphicon glyphicon-edit"></span>',
+                    '<span class="bi bi-pencil-square"></span>',
                     [
                         'class'           => 'modal-dlg print_hide',
                         'data-btn-delete' => lang('Common.delete'),

@@ -10,16 +10,16 @@
 
             <legend style="text-align: center;"><?= lang('Messages.sms_send') ?></legend>
             <div class="form-group form-group-sm">
-                <label for="phone" class="col-xs-3 control-label"><?= lang('Messages.phone') ?></label>
-                <div class="col-xs-9">
+                <label for="phone" class="col-3 control-label"><?= lang('Messages.phone') ?></label>
+                <div class="col-9">
                     <input class="form-control input-sm" type="text" name="phone" placeholder="<?= lang('Messages.phone_placeholder') ?>">
                     <span class="help-block" style="text-align: center;"><?= lang('Messages.multiple_phones') ?></span>
                 </div>
             </div>
 
             <div class="form-group form-group-sm">
-                <label for="message" class="col-xs-3 control-label"><?= lang('Messages.message') ?></label>
-                <div class="col-xs-9">
+                <label for="message" class="col-3 control-label"><?= lang('Messages.message') ?></label>
+                <div class="col-9">
                     <textarea class="form-control input-sm" rows="3" id="message" name="message" placeholder="<?= lang('Messages.message_placeholder') ?>"></textarea>
                 </div>
             </div>

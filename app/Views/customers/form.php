@@ -18,26 +18,26 @@
 
     <ul class="nav nav-tabs nav-justified" data-tabs="tabs">
         <li class="active" role="presentation">
-            <a data-toggle="tab" href="#customer_basic_info"><?= lang('Customers.basic_information') ?></a>
+            <a data-bs-toggle="tab" href="#customer_basic_info"><?= lang('Customers.basic_information') ?></a>
         </li>
         <?php if (!empty($stats)) { ?>
             <li role="presentation">
-                <a data-toggle="tab" href="#customer_stats_info"><?= lang('Customers.stats_info') ?></a>
+                <a data-bs-toggle="tab" href="#customer_stats_info"><?= lang('Customers.stats_info') ?></a>
             </li>
         <?php } ?>
         <?php if (!empty($mailchimp_info) && !empty($mailchimp_activity)) { ?>
             <li role="presentation">
-                <a data-toggle="tab" href="#customer_mailchimp_info"><?= lang('Customers.mailchimp_info') ?></a>
+                <a data-bs-toggle="tab" href="#customer_mailchimp_info"><?= lang('Customers.mailchimp_info') ?></a>
             </li>
         <?php } ?>
     </ul>
 
     <div class="tab-content">
-        <div class="tab-pane fade in active" id="customer_basic_info">
+        <div class="tab-pane fade show active" id="customer_basic_info">
             <fieldset>
                 <div class="form-group form-group-sm">
-                    <?= form_label(lang('Customers.consent'), 'consent', ['class' => 'control-label col-xs-3 text-danger required']) ?>
-                    <div class="col-xs-1">
+                    <?= form_label(lang('Customers.consent'), 'consent', ['class' => 'control-label col-3 text-danger required']) ?>
+                    <div class="col-1">
                         <?= form_checkbox('consent', 1, $person_info->consent == '' ? !$config['enforce_privacy'] : (bool)$person_info->consent) ?>
                     </div>
                 </div>
@@ -45,8 +45,8 @@
                 <?= view('people/form_basic_info') ?>
 
                 <div class="form-group form-group-sm">
-                    <?= form_label(lang('Customers.discount_type'), 'discount_type', ['class' => 'control-label col-xs-3']) ?>
-                    <div class="col-xs-8">
+                    <?= form_label(lang('Customers.discount_type'), 'discount_type', ['class' => 'control-label col-3']) ?>
+                    <div class="col-8">
                         <label class="radio-inline">
                             <?= form_radio([
                                 'name'    => 'discount_type',
@@ -69,8 +69,8 @@
                 </div>
 
                 <div class="form-group form-group-sm">
-                    <?= form_label(lang('Customers.discount'), 'discount', ['class' => 'control-label col-xs-3']) ?>
-                    <div class="col-xs-3">
+                    <?= form_label(lang('Customers.discount'), 'discount', ['class' => 'control-label col-3']) ?>
+                    <div class="col-3">
                         <div class="input-group input-group-sm">
                             <?= form_input([
                                 'name'    => 'discount',
@@ -84,8 +84,8 @@
                 </div>
 
                 <div class="form-group form-group-sm">
-                    <?= form_label(lang('Customers.company_name'), 'customer_company_name', ['class' => 'control-label col-xs-3']) ?>
-                    <div class="col-xs-8">
+                    <?= form_label(lang('Customers.company_name'), 'customer_company_name', ['class' => 'control-label col-3']) ?>
+                    <div class="col-8">
                         <?= form_input([
                             'name'  => 'company_name',
                             'id'    => 'customer_company_name',
@@ -96,8 +96,8 @@
                 </div>
 
                 <div class="form-group form-group-sm">
-                    <?= form_label(lang('Customers.account_number'), 'account_number', ['class' => 'control-label col-xs-3']) ?>
-                    <div class="col-xs-4">
+                    <?= form_label(lang('Customers.account_number'), 'account_number', ['class' => 'control-label col-3']) ?>
+                    <div class="col-4">
                         <?= form_input([
                             'name'  => 'account_number',
                             'id'    => 'account_number',
@@ -108,8 +108,8 @@
                 </div>
 
                 <div class="form-group form-group-sm">
-                    <?= form_label(lang('Customers.tax_id'), 'tax_id', ['class' => 'control-label col-xs-3']) ?>
-                    <div class="col-xs-4">
+                    <?= form_label(lang('Customers.tax_id'), 'tax_id', ['class' => 'control-label col-3']) ?>
+                    <div class="col-4">
                         <?= form_input([
                             'name'  => 'tax_id',
                             'id'    => 'tax_id',
@@ -121,8 +121,8 @@
 
                 <?php if ($config['customer_reward_enable']): ?>
                     <div class="form-group form-group-sm">
-                        <?= form_label(lang('Customers.rewards_package'), 'rewards', ['class' => 'control-label col-xs-3']) ?>
-                        <div class="col-xs-8">
+                        <?= form_label(lang('Customers.rewards_package'), 'rewards', ['class' => 'control-label col-3']) ?>
+                        <div class="col-8">
                             <?= form_dropdown(
                                 'package_id',
                                 $packages,
@@ -133,8 +133,8 @@
                     </div>
 
                     <div class="form-group form-group-sm">
-                        <?= form_label(lang('Customers.available_points'), 'available_points', ['class' => 'control-label col-xs-3']) ?>
-                        <div class="col-xs-4">
+                        <?= form_label(lang('Customers.available_points'), 'available_points', ['class' => 'control-label col-3']) ?>
+                        <div class="col-4">
                             <?= form_input([
                                 'name'     => 'available_points',
                                 'id'       => 'available_points',
@@ -147,16 +147,16 @@
                 <?php endif; ?>
 
                 <div class="form-group form-group-sm">
-                    <?= form_label(lang('Customers.taxable'), 'taxable', ['class' => 'control-label col-xs-3']) ?>
-                    <div class="col-xs-1">
+                    <?= form_label(lang('Customers.taxable'), 'taxable', ['class' => 'control-label col-3']) ?>
+                    <div class="col-1">
                         <?= form_checkbox('taxable', 1, $person_info->taxable == 1) ?>
                     </div>
                 </div>
 
                 <?php if ($use_destination_based_tax) { ?>
                     <div class="form-group form-group-sm">
-                        <?= form_label(lang('Customers.tax_code'), 'sales_tax_code_name', ['class' => 'control-label col-xs-3']) ?>
-                        <div class="col-xs-8">
+                        <?= form_label(lang('Customers.tax_code'), 'sales_tax_code_name', ['class' => 'control-label col-3']) ?>
+                        <div class="col-8">
                             <div class="input-group input-group-sm">
                                 <?= form_input([
                                     'name'  => 'sales_tax_code_name',
@@ -172,10 +172,10 @@
                 <?php } ?>
 
                 <div class="form-group form-group-sm">
-                    <?= form_label(lang('Customers.date'), 'date', ['class' => 'control-label col-xs-3']) ?>
-                    <div class="col-xs-8">
+                    <?= form_label(lang('Customers.date'), 'date', ['class' => 'control-label col-3']) ?>
+                    <div class="col-8">
                         <div class="input-group">
-                            <span class="input-group-addon input-sm"><span class="glyphicon glyphicon-calendar"></span></span>
+                            <span class="input-group-addon input-sm"><span class="bi bi-calendar3"></span></span>
                             <?= form_input([
                                 'name'     => 'date',
                                 'id'       => 'datetime',
@@ -188,8 +188,8 @@
                 </div>
 
                 <div class="form-group form-group-sm">
-                    <?= form_label(lang('Customers.employee'), 'employee', ['class' => 'control-label col-xs-3']) ?>
-                    <div class="col-xs-8">
+                    <?= form_label(lang('Customers.employee'), 'employee', ['class' => 'control-label col-3']) ?>
+                    <div class="col-8">
                         <?= form_input([
                             'name'     => 'employee',
                             'id'       => 'employee',
@@ -209,8 +209,8 @@
             <div class="tab-pane" id="customer_stats_info">
                 <fieldset>
                     <div class="form-group form-group-sm">
-                        <?= form_label(lang('Customers.total'), 'total', ['class' => 'control-label col-xs-5']) ?>
-                        <div class="col-xs-4">
+                        <?= form_label(lang('Customers.total'), 'total', ['class' => 'control-label col-5']) ?>
+                        <div class="col-4">
                             <div class="input-group input-group-sm">
                                 <?php if (!is_right_side_currency_symbol()): ?>
                                     <span class="input-group-addon input-sm"><b><?= esc($config['currency_symbol']) ?></b></span>
@@ -230,8 +230,8 @@
                     </div>
 
                     <div class="form-group form-group-sm">
-                        <?= form_label(lang('Customers.max'), 'max', ['class' => 'control-label col-xs-5']) ?>
-                        <div class="col-xs-4">
+                        <?= form_label(lang('Customers.max'), 'max', ['class' => 'control-label col-5']) ?>
+                        <div class="col-4">
                             <div class="input-group input-group-sm">
                                 <?php if (!is_right_side_currency_symbol()): ?>
                                     <span class="input-group-addon input-sm"><b><?= esc($config['currency_symbol']) ?></b></span>
@@ -251,8 +251,8 @@
                     </div>
 
                     <div class="form-group form-group-sm">
-                        <?= form_label(lang('Customers.min'), 'min', ['class' => 'control-label col-xs-5']) ?>
-                        <div class="col-xs-4">
+                        <?= form_label(lang('Customers.min'), 'min', ['class' => 'control-label col-5']) ?>
+                        <div class="col-4">
                             <div class="input-group input-group-sm">
                                 <?php if (!is_right_side_currency_symbol()): ?>
                                     <span class="input-group-addon input-sm"><b><?= esc($config['currency_symbol']) ?></b></span>
@@ -272,8 +272,8 @@
                     </div>
 
                     <div class="form-group form-group-sm">
-                        <?= form_label(lang('Customers.average'), 'average', ['class' => 'control-label col-xs-5']) ?>
-                        <div class="col-xs-4">
+                        <?= form_label(lang('Customers.average'), 'average', ['class' => 'control-label col-5']) ?>
+                        <div class="col-4">
                             <div class="input-group input-group-sm">
                                 <?php if (!is_right_side_currency_symbol()): ?>
                                     <span class="input-group-addon input-sm"><b><?= esc($config['currency_symbol']) ?></b></span>
@@ -293,8 +293,8 @@
                     </div>
 
                     <div class="form-group form-group-sm">
-                        <?= form_label(lang('Customers.quantity'), 'quantity', ['class' => 'control-label col-xs-5']) ?>
-                        <div class="col-xs-4">
+                        <?= form_label(lang('Customers.quantity'), 'quantity', ['class' => 'control-label col-5']) ?>
+                        <div class="col-4">
                             <div class="input-group input-group-sm">
                                 <span class="input-group-addon input-sm"><b><?= '>' ?></b></span>
                                 <?= form_input([
@@ -309,8 +309,8 @@
                     </div>
 
                     <div class="form-group form-group-sm">
-                        <?= form_label(lang('Customers.avg_discount'), 'avg_discount', ['class' => 'control-label col-xs-5']) ?>
-                        <div class="col-xs-4">
+                        <?= form_label(lang('Customers.avg_discount'), 'avg_discount', ['class' => 'control-label col-5']) ?>
+                        <div class="col-4">
                             <div class="input-group input-group-sm">
                                 <?= form_input([
                                     'name'     => 'avg_discount',
@@ -331,8 +331,8 @@
             <div class="tab-pane" id="customer_mailchimp_info">
                 <fieldset>
                     <div class="form-group form-group-sm">
-                        <?= form_label(lang('Customers.mailchimp_status'), 'mailchimp_status', ['class' => 'control-label col-xs-3']) ?>
-                        <div class="col-xs-4">
+                        <?= form_label(lang('Customers.mailchimp_status'), 'mailchimp_status', ['class' => 'control-label col-3']) ?>
+                        <div class="col-4">
                             <?= form_dropdown(
                                 'mailchimp_status',
                                 [
@@ -348,15 +348,15 @@
                     </div>
 
                     <div class="form-group form-group-sm">
-                        <?= form_label(lang('Customers.mailchimp_vip'), 'mailchimp_vip', ['class' => 'control-label col-xs-3']) ?>
-                        <div class="col-xs-1">
+                        <?= form_label(lang('Customers.mailchimp_vip'), 'mailchimp_vip', ['class' => 'control-label col-3']) ?>
+                        <div class="col-1">
                             <?= form_checkbox('mailchimp_vip', 1, $mailchimp_info['vip'] == 1) ?>
                         </div>
                     </div>
 
                     <div class="form-group form-group-sm">
-                        <?= form_label(lang('Customers.mailchimp_member_rating'), 'mailchimp_member_rating', ['class' => 'control-label col-xs-3']) ?>
-                        <div class="col-xs-4">
+                        <?= form_label(lang('Customers.mailchimp_member_rating'), 'mailchimp_member_rating', ['class' => 'control-label col-3']) ?>
+                        <div class="col-4">
                             <?= form_input([
                                 'name'     => 'mailchimp_member_rating',
                                 'class'    => 'form-control input-sm',
@@ -367,8 +367,8 @@
                     </div>
 
                     <div class="form-group form-group-sm">
-                        <?= form_label(lang('Customers.mailchimp_activity_total'), 'mailchimp_activity_total', ['class' => 'control-label col-xs-3']) ?>
-                        <div class="col-xs-4">
+                        <?= form_label(lang('Customers.mailchimp_activity_total'), 'mailchimp_activity_total', ['class' => 'control-label col-3']) ?>
+                        <div class="col-4">
                             <?= form_input([
                                 'name'     => 'mailchimp_activity_total',
                                 'class'    => 'form-control input-sm',
@@ -379,8 +379,8 @@
                     </div>
 
                     <div class="form-group form-group-sm">
-                        <?= form_label(lang('Customers.mailchimp_activity_lastopen'), 'mailchimp_activity_lastopen', ['class' => 'control-label col-xs-3']) ?>
-                        <div class="col-xs-4">
+                        <?= form_label(lang('Customers.mailchimp_activity_lastopen'), 'mailchimp_activity_lastopen', ['class' => 'control-label col-3']) ?>
+                        <div class="col-4">
                             <?= form_input([
                                 'name'     => 'mailchimp_activity_lastopen',
                                 'class'    => 'form-control input-sm',
@@ -391,8 +391,8 @@
                     </div>
 
                     <div class="form-group form-group-sm">
-                        <?= form_label(lang('Customers.mailchimp_activity_open'), 'mailchimp_activity_open', ['class' => 'control-label col-xs-3']) ?>
-                        <div class="col-xs-4">
+                        <?= form_label(lang('Customers.mailchimp_activity_open'), 'mailchimp_activity_open', ['class' => 'control-label col-3']) ?>
+                        <div class="col-4">
                             <?= form_input([
                                 'name'     => 'mailchimp_activity_open',
                                 'class'    => 'form-control input-sm',
@@ -403,8 +403,8 @@
                     </div>
 
                     <div class="form-group form-group-sm">
-                        <?= form_label(lang('Customers.mailchimp_activity_click'), 'mailchimp_activity_click', ['class' => 'control-label col-xs-3']) ?>
-                        <div class="col-xs-4">
+                        <?= form_label(lang('Customers.mailchimp_activity_click'), 'mailchimp_activity_click', ['class' => 'control-label col-3']) ?>
+                        <div class="col-4">
                             <?= form_input([
                                 'name'     => 'mailchimp_activity_click',
                                 'class'    => 'form-control input-sm',
@@ -415,8 +415,8 @@
                     </div>
 
                     <div class="form-group form-group-sm">
-                        <?= form_label(lang('Customers.mailchimp_activity_unopen'), 'mailchimp_activity_unopen', ['class' => 'control-label col-xs-3']) ?>
-                        <div class="col-xs-4">
+                        <?= form_label(lang('Customers.mailchimp_activity_unopen'), 'mailchimp_activity_unopen', ['class' => 'control-label col-3']) ?>
+                        <div class="col-4">
                             <?= form_input([
                                 'name'     => 'mailchimp_activity_unopen',
                                 'class'    => 'form-control input-sm',
@@ -427,8 +427,8 @@
                     </div>
 
                     <div class="form-group form-group-sm">
-                        <?= form_label(lang('Customers.mailchimp_email_client'), 'mailchimp_email_client', ['class' => 'control-label col-xs-3']) ?>
-                        <div class="col-xs-4">
+                        <?= form_label(lang('Customers.mailchimp_email_client'), 'mailchimp_email_client', ['class' => 'control-label col-3']) ?>
+                        <div class="col-4">
                             <?= form_input([
                                 'name'     => 'mailchimp_email_client',
                                 'class'    => 'form-control input-sm',

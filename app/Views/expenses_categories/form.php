@@ -12,8 +12,8 @@
     <fieldset id="expenses_categories">
 
         <div class="form-group form-group-sm">
-            <?= form_label(lang('Expenses_categories.name'), 'category_name', ['class' => 'control-label col-xs-3 text-danger required']) ?>
-            <div class="col-xs-8">
+            <?= form_label(lang('Expenses_categories.name'), 'category_name', ['class' => 'control-label col-3 text-danger required']) ?>
+            <div class="col-8">
                 <?= form_input([
                     'name'  => 'category_name',
                     'id'    => 'category_name',
@@ -24,8 +24,8 @@
         </div>
 
         <div class="form-group form-group-sm">
-            <?= form_label(lang('Expenses_categories.description'), 'category_description', ['class' => 'control-label col-xs-3']) ?>
-            <div class="col-xs-8">
+            <?= form_label(lang('Expenses_categories.description'), 'category_description', ['class' => 'control-label col-3']) ?>
+            <div class="col-8">
                 <?= form_textarea([
                     'name'  => 'category_description',
                     'id'    => 'category_description',

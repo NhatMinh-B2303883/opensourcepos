@@ -14,8 +14,8 @@ foreach ($dinner_tables as $table_key => $table) {
 ?>
 
     <div class="form-group form-group-sm" style="<?= $table['deleted'] ? 'display: none;' : 'display: block;' ?>">
-        <?= form_label(lang('Config.dinner_table') . " $i", "dinner_table_$i", ['class' => 'control-label col-xs-3 col-sm-2 text-danger required']) ?>
-        <div class="col-xs-7 col-sm-4 col-md-3">
+        <?= form_label(lang('Config.dinner_table') . " $i", "dinner_table_$i", ['class' => 'control-label col-3 col-sm-2 text-danger required']) ?>
+        <div class="col-7 col-sm-4 col-md-3">
             <?php $form_data = [
                 'name'  => "dinner_table_$dinner_table_id",
                 'id'    => "dinner_table_$dinner_table_id",
@@ -26,9 +26,9 @@ foreach ($dinner_tables as $table_key => $table) {
             echo form_input($form_data);
             ?>
         </div>
-        <span class="add_dinner_table glyphicon glyphicon-plus" style="padding-top: 0.5em;"></span>
+        <span class="add_dinner_table bi bi-plus-lg" style="padding-top: 0.5em;"></span>
         <span>&nbsp;&nbsp;</span>
-        <span class="remove_dinner_table glyphicon glyphicon-minus" style="padding-top: 0.5em;"></span>
+        <span class="remove_dinner_table bi bi-dash" style="padding-top: 0.5em;"></span>
     </div>
 
 <?php } ?>

@@ -214,7 +214,7 @@ class Config extends Secure_Controller
         $themes = [];
 
         // Read all themes in the dist folder
-        $dir = new DirectoryIterator('resources/bootswatch');
+        $dir = new DirectoryIterator(FCPATH . 'resources/bootswatch5');
 
         foreach ($dir as $dirinfo) {    // TODO: $dirinfo doesn't follow naming convention
             if ($dirinfo->isDir() && !$dirinfo->isDot() && $dirinfo->getFileName() != 'fonts') {

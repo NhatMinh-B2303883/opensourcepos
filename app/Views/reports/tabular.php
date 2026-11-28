@@ -71,7 +71,7 @@
                 escape: true,
                 search: true,
                 loadingTemplate: function (loadingMessage) {
-                    return '<div class="loading-message text-center"><span class="glyphicon glyphicon-refresh glyphicon-refresh-animate"></span><span role="status">' + loadingMessage + '</span></div>';
+                    return '<div class="loading-message text-center"><span class="bi bi-arrow-clockwise bi-refresh-animate"></span><span role="status">' + loadingMessage + '</span></div>';
                 },
                 loadingFontSize: '1em'
             });

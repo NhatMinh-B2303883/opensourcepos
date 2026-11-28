@@ -14,11 +14,11 @@
             <ul id="info_error_message_box" class="error_message_box"></ul>
 
             <div class="form-group form-group-sm">
-                <?= form_label(lang('Config.company'), 'company', ['class' => 'control-label col-xs-3 col-sm-2 text-danger required']) ?>
-                <div class="col-xs-9 col-sm-6 col-md-5 col-lg-4">
+                <?= form_label(lang('Config.company'), 'company', ['class' => 'control-label col-3 col-sm-2 text-danger required']) ?>
+                <div class="col-9 col-sm-6 col-md-5 col-lg-4">
                     <div class="input-group">
                         <span class="input-group-addon input-sm">
-                            <span class="glyphicon glyphicon-home"></span>
+                            <span class="bi bi-house-door"></span>
                         </span>
                         <?= form_input([
                             'name'  => 'company',
@@ -31,8 +31,8 @@
             </div>
 
             <div class="form-group form-group-sm">
-                <?= form_label(lang('Config.company_logo'), 'company_logo', ['class' => 'control-label col-xs-3 col-sm-2']) ?>
-                <div class="col-xs-9 col-sm-6 col-md-5 col-lg-4">
+                <?= form_label(lang('Config.company_logo'), 'company_logo', ['class' => 'control-label col-3 col-sm-2']) ?>
+                <div class="col-9 col-sm-6 col-md-5 col-lg-4">
                     <div class="fileinput <?= $logo_exists ? 'fileinput-exists' : 'fileinput-new' ?>" data-provides="fileinput">
                         <div class="fileinput-new thumbnail" style="width: 200px; height: 200px;"></div>
                         <div class="fileinput-preview fileinput-exists thumbnail" style="max-width: 200px; max-height: 200px;">
@@ -51,8 +51,8 @@
             </div>
 
             <div class="form-group form-group-sm">
-                <?= form_label(lang('Config.address'), 'address', ['class' => 'control-label col-xs-3 col-sm-2 text-danger required']) ?>
-                <div class="col-xs-9 col-sm-6 col-md-5 col-lg-4">
+                <?= form_label(lang('Config.address'), 'address', ['class' => 'control-label col-3 col-sm-2 text-danger required']) ?>
+                <div class="col-9 col-sm-6 col-md-5 col-lg-4">
                     <?= form_textarea([
                         'name'  => 'address',
                         'id'    => 'address',
@@ -64,11 +64,11 @@
             </div>
 
             <div class="form-group form-group-sm">
-                <?= form_label(lang('Config.website'), 'website', ['class' => 'control-label col-xs-3 col-sm-2']) ?>
-                <div class="col-xs-9 col-sm-6 col-md-5 col-lg-4">
+                <?= form_label(lang('Config.website'), 'website', ['class' => 'control-label col-3 col-sm-2']) ?>
+                <div class="col-9 col-sm-6 col-md-5 col-lg-4">
                     <div class="input-group">
                         <span class="input-group-addon input-sm">
-                            <span class="glyphicon glyphicon-globe"></span>
+                            <span class="bi bi-globe"></span>
                         </span>
                         <?= form_input([
                             'name'  => 'website',
@@ -81,11 +81,11 @@
             </div>
 
             <div class="form-group form-group-sm">
-                <?= form_label(lang('Common.email'), 'email', ['class' => 'control-label col-xs-3 col-sm-2']) ?>
-                <div class="col-xs-9 col-sm-6 col-md-5 col-lg-4">
+                <?= form_label(lang('Common.email'), 'email', ['class' => 'control-label col-3 col-sm-2']) ?>
+                <div class="col-9 col-sm-6 col-md-5 col-lg-4">
                     <div class="input-group">
                         <span class="input-group-addon input-sm">
-                            <span class="glyphicon glyphicon-envelope"></span>
+                            <span class="bi bi-envelope"></span>
                         </span>
                         <?= form_input([
                             'name'  => 'email',
@@ -99,11 +99,11 @@
             </div>
 
             <div class="form-group form-group-sm">
-                <?= form_label(lang('Config.phone'), 'phone', ['class' => 'control-label col-xs-3 col-sm-2 text-danger required']) ?>
-                <div class="col-xs-9 col-sm-6 col-md-5 col-lg-4">
+                <?= form_label(lang('Config.phone'), 'phone', ['class' => 'control-label col-3 col-sm-2 text-danger required']) ?>
+                <div class="col-9 col-sm-6 col-md-5 col-lg-4">
                     <div class="input-group">
                         <span class="input-group-addon input-sm">
-                            <span class="glyphicon glyphicon-phone-alt"></span>
+                            <span class="bi bi-telephone"></span>
                         </span>
                         <?= form_input([
                             'type'  => 'tel',
@@ -117,11 +117,11 @@
             </div>
 
             <div class="form-group form-group-sm">
-                <?= form_label(lang('Config.fax'), 'fax', ['class' => 'control-label col-xs-3 col-sm-2']) ?>
-                <div class="col-xs-9 col-sm-6 col-md-5 col-lg-4">
+                <?= form_label(lang('Config.fax'), 'fax', ['class' => 'control-label col-3 col-sm-2']) ?>
+                <div class="col-9 col-sm-6 col-md-5 col-lg-4">
                     <div class="input-group">
                         <span class="input-group-addon input-sm">
-                            <span class="glyphicon glyphicon-phone-alt"></span>
+                            <span class="bi bi-telephone"></span>
                         </span>
                         <?= form_input([
                             'type'  => 'tel',
@@ -135,8 +135,8 @@
             </div>
 
             <div class="form-group form-group-sm">
-                <?= form_label(lang('Common.return_policy'), 'return_policy', ['class' => 'control-label col-xs-3 col-sm-2 text-danger required']) ?>
-                <div class="col-xs-9 col-sm-6 col-md-5 col-lg-4">
+                <?= form_label(lang('Common.return_policy'), 'return_policy', ['class' => 'control-label col-3 col-sm-2 text-danger required']) ?>
+                <div class="col-9 col-sm-6 col-md-5 col-lg-4">
                     <?= form_textarea([
                         'name'  => 'return_policy',
                         'id'    => 'return_policy',

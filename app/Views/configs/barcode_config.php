@@ -14,8 +14,8 @@
             <ul id="barcode_error_message_box" class="error_message_box"></ul>
 
             <div class="form-group form-group-sm">
-                <?= form_label(lang('Config.barcode_type'), 'barcode_type', ['class' => 'control-label col-xs-3 col-sm-2']) ?>
-                <div class="col-xs-9 col-sm-3 col-md-2">
+                <?= form_label(lang('Config.barcode_type'), 'barcode_type', ['class' => 'control-label col-3 col-sm-2']) ?>
+                <div class="col-9 col-sm-3 col-md-2">
                     <?= form_dropdown(
                         'barcode_type',
                         $support_barcode,
@@ -26,8 +26,8 @@
             </div>
 
             <div class="form-group form-group-sm">
-                <?= form_label(lang('Config.barcode_width'), 'barcode_width', ['class' => 'control-label col-xs-3 col-sm-2 text-danger required']) ?>
-                <div class="col-xs-9 col-sm-3 col-md-2">
+                <?= form_label(lang('Config.barcode_width'), 'barcode_width', ['class' => 'control-label col-3 col-sm-2 text-danger required']) ?>
+                <div class="col-9 col-sm-3 col-md-2">
                     <?= form_input([
                         'step'  => '5',
                         'max'   => '350',
@@ -42,8 +42,8 @@
             </div>
 
             <div class="form-group form-group-sm">
-                <?= form_label(lang('Config.barcode_height'), 'barcode_height', ['class' => 'control-label col-xs-3 col-sm-2 text-danger required']) ?>
-                <div class="col-xs-9 col-sm-3 col-md-2">
+                <?= form_label(lang('Config.barcode_height'), 'barcode_height', ['class' => 'control-label col-3 col-sm-2 text-danger required']) ?>
+                <div class="col-9 col-sm-3 col-md-2">
                     <?= form_input([
                         'type'  => 'number',
                         'min'   => 10,
@@ -57,8 +57,8 @@
             </div>
 
             <div class="form-group form-group-sm">
-                <?= form_label(lang('Config.barcode_font'), 'barcode_font', ['class' => 'control-label col-xs-3 col-sm-2 text-danger required']) ?>
-                <div class="col-xs-4 col-sm-3 col-md-2">
+                <?= form_label(lang('Config.barcode_font'), 'barcode_font', ['class' => 'control-label col-3 col-sm-2 text-danger required']) ?>
+                <div class="col-4 col-sm-3 col-md-2">
                     <?= form_dropdown(
                         'barcode_font',
                         $barcode_fonts,
@@ -66,7 +66,7 @@
                         'class="form-control input-sm" required'
                     ) ?>
                 </div>
-                <div class="col-xs-4 col-sm-3 col-md-2">
+                <div class="col-4 col-sm-3 col-md-2">
                     <?= form_input([
                         'type'  => 'number',
                         'min'   => '1',
@@ -80,8 +80,8 @@
             </div>
 
             <div class="form-group form-group-sm">
-                <?= form_label(lang('Config.allow_duplicate_barcodes'), 'allow_duplicate_barcodes', ['class' => 'control-label col-xs-3 col-sm-2']) ?>
-                <div class="col-xs-9">
+                <?= form_label(lang('Config.allow_duplicate_barcodes'), 'allow_duplicate_barcodes', ['class' => 'control-label col-3 col-sm-2']) ?>
+                <div class="col-9">
                     <?= form_checkbox([
                         'name'    => 'allow_duplicate_barcodes',
                         'id'      => 'allow_duplicate_barcodes',
@@ -90,14 +90,14 @@
                     ]) ?>
                     &nbsp;
                     <label class="control-label">
-                        <span class="glyphicon glyphicon-warning-sign" data-toggle="tooltip" data-placement="right" title="<?= lang('Config.barcode_tooltip') ?>"></span>
+                        <span class="bi bi-exclamation-triangle" data-bs-toggle="tooltip" data-bs-placement="right" title="<?= lang('Config.barcode_tooltip') ?>"></span>
                     </label>
                 </div>
             </div>
 
             <div class="form-group form-group-sm">
-                <?= form_label(lang('Config.barcode_content'), 'barcode_content', ['class' => 'control-label col-xs-3 col-sm-2']) ?>
-                <div class="col-xs-9 col-sm-10">
+                <?= form_label(lang('Config.barcode_content'), 'barcode_content', ['class' => 'control-label col-3 col-sm-2']) ?>
+                <div class="col-9 col-sm-10">
                     <label class="radio-inline">
                         <?= form_radio([
                             'name'    => 'barcode_content',
@@ -128,8 +128,8 @@
             </div>
 
             <div class="form-group form-group-sm">
-                <?= form_label(lang('Config.barcode_formats'), 'barcode_formats', ['class' => 'control-label col-xs-3 col-sm-2']) ?>
-                <div class="col-xs-9 col-sm-3 col-md-2">
+                <?= form_label(lang('Config.barcode_formats'), 'barcode_formats', ['class' => 'control-label col-3 col-sm-2']) ?>
+                <div class="col-9 col-sm-3 col-md-2">
                     <?php
                     $barcode_formats = json_decode(config('OSPOS')->settings['barcode_formats']);
                     echo form_dropdown([
@@ -143,8 +143,8 @@
             </div>
 
             <div class="form-group form-group-sm">
-                <?= form_label(lang('Config.barcode_layout'), 'barcode_layout', ['class' => 'control-label col-xs-3 col-sm-2']) ?>
-                <div class="col-xs-3">
+                <?= form_label(lang('Config.barcode_layout'), 'barcode_layout', ['class' => 'control-label col-3 col-sm-2']) ?>
+                <div class="col-3">
                     <div class="input-group">
                         <span class="input-group-addon input-sm"><?= lang('Config.barcode_first_row') ?></span>
                         <?= form_dropdown(
@@ -162,7 +162,7 @@
                         ); ?>
                     </div>
                 </div>
-                <div class="col-xs-3">
+                <div class="col-3">
                     <div class="input-group">
                         <span class="input-group-addon input-sm"><?= lang('Config.barcode_second_row') ?></span>
                         <?= form_dropdown(
@@ -181,7 +181,7 @@
                         ) ?>
                     </div>
                 </div>
-                <div class="col-xs-3">
+                <div class="col-3">
                     <div class="input-group">
                         <span class="input-group-addon input-sm"><?= lang('Config.barcode_third_row') ?></span>
                         <?= form_dropdown(
@@ -203,8 +203,8 @@
             </div>
 
             <div class="form-group form-group-sm">
-                <?= form_label(lang('Config.barcode_number_in_row'), 'barcode_num_in_row', ['class' => 'control-label col-xs-3 col-sm-2 text-danger required']) ?>
-                <div class="col-xs-9 col-sm-3 col-md-2">
+                <?= form_label(lang('Config.barcode_number_in_row'), 'barcode_num_in_row', ['class' => 'control-label col-3 col-sm-2 text-danger required']) ?>
+                <div class="col-9 col-sm-3 col-md-2">
                     <?= form_input([
                         'type'  => 'number',
                         'name'  => 'barcode_num_in_row',
@@ -216,8 +216,8 @@
             </div>
 
             <div class="form-group form-group-sm">
-                <?= form_label(lang('Config.barcode_page_width'), 'barcode_page_width', ['class' => 'control-label col-xs-3 col-sm-2 text-danger required']) ?>
-                <div class="col-xs-9 col-sm-3 col-md-2">
+                <?= form_label(lang('Config.barcode_page_width'), 'barcode_page_width', ['class' => 'control-label col-3 col-sm-2 text-danger required']) ?>
+                <div class="col-9 col-sm-3 col-md-2">
                     <div class="input-group">
                         <?= form_input([
                             'type'  => 'number',
@@ -234,8 +234,8 @@
             </div>
 
             <div class="form-group form-group-sm">
-                <?= form_label(lang('Config.barcode_page_cellspacing'), 'barcode_page_cellspacing', ['class' => 'control-label col-xs-3 col-sm-2 text-danger required']) ?>
-                <div class="col-xs-9 col-sm-3 col-md-2">
+                <?= form_label(lang('Config.barcode_page_cellspacing'), 'barcode_page_cellspacing', ['class' => 'control-label col-3 col-sm-2 text-danger required']) ?>
+                <div class="col-9 col-sm-3 col-md-2">
                     <div class="input-group">
                         <?= form_input([
                             'type'  => 'number',

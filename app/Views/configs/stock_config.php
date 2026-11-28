@@ -12,10 +12,10 @@
             <ul id="stock_error_message_box" class="error_message_box"></ul>
 
             <div class="form-group form-group-sm">
-                <div class="col-xs-1"></div>
-                <div class="col-xs-1 text-center"><strong><?= lang('Config.stock_location_default_header') ?></strong></div>
-                <div class="col-xs-2"></div>
-                <div class="col-xs-2 text-center"><strong><?= lang('Config.stock_location_name_header') ?></strong></div>
+                <div class="col-1"></div>
+                <div class="col-1 text-center"><strong><?= lang('Config.stock_location_default_header') ?></strong></div>
+                <div class="col-2"></div>
+                <div class="col-2 text-center"><strong><?= lang('Config.stock_location_name_header') ?></strong></div>
             </div>
             <div id="stock_locations">
                 <?= view('partial/stock_locations', ['stock_locations' => $stock_locations]) ?>
@@ -60,7 +60,7 @@
             const new_block = block.insertAfter($(this).parent());
             const new_block_id = 'stock_location_new[]';
             $(new_block).attr('data-location-id', 'new-' + ++new_location_counter).find('input.stock_location_default').prop('checked', false).prop('disabled', true).val('');
-            $(new_block).find('label').html("<?= lang('Config.stock_location') ?> " + ++location_count).attr('for', new_block_id).attr('class', 'control-label col-xs-2');
+            $(new_block).find('label').html("<?= lang('Config.stock_location') ?> " + ++location_count).attr('for', new_block_id).attr('class', 'control-label col-2');
             $(new_block).find('input.stock_location').attr('id', new_block_id).removeAttr('disabled').attr('name', new_block_id).attr('class', 'stock_location valid_chars form-control input-sm required').val('');
             hide_show_remove();
             ensure_default_selected();

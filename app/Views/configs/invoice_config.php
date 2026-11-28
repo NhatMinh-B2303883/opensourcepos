@@ -14,8 +14,8 @@
             <ul id="invoice_error_message_box" class="error_message_box"></ul>
 
             <div class="form-group form-group-sm">
-                <?= form_label(lang('Config.invoice_enable'), 'invoice_enable', ['class' => 'control-label col-xs-3 col-sm-2']) ?>
-                <div class="col-xs-9">
+                <?= form_label(lang('Config.invoice_enable'), 'invoice_enable', ['class' => 'control-label col-3 col-sm-2']) ?>
+                <div class="col-9">
                     <?= form_checkbox([
                         'name'    => 'invoice_enable',
                         'value'   => 'invoice_enable',
@@ -26,8 +26,8 @@
             </div>
 
             <div class="form-group form-group-sm">
-                <?= form_label(lang('Config.invoice_type'), 'invoice_type', ['class' => 'control-label col-xs-3 col-sm-2']) ?>
-                <div class="col-xs-9 col-sm-6 col-md-5 col-lg-4">
+                <?= form_label(lang('Config.invoice_type'), 'invoice_type', ['class' => 'control-label col-3 col-sm-2']) ?>
+                <div class="col-9 col-sm-6 col-md-5 col-lg-4">
                     <?= form_dropdown(
                         'invoice_type',
                         $invoice_type_options,
@@ -38,8 +38,8 @@
             </div>
 
             <div class="form-group form-group-sm">
-                <?= form_label(lang('Config.recv_invoice_format'), 'recv_invoice_format', ['class' => 'control-label col-xs-3 col-sm-2']) ?>
-                <div class="col-xs-9 col-sm-6 col-md-5 col-lg-4">
+                <?= form_label(lang('Config.recv_invoice_format'), 'recv_invoice_format', ['class' => 'control-label col-3 col-sm-2']) ?>
+                <div class="col-9 col-sm-6 col-md-5 col-lg-4">
                     <?= form_input([
                         'name'  => 'recv_invoice_format',
                         'id'    => 'recv_invoice_format',
@@ -50,8 +50,8 @@
             </div>
 
             <div class="form-group form-group-sm">
-                <?= form_label(lang('Config.invoice_default_comments'), 'invoice_default_comments', ['class' => 'control-label col-xs-3 col-sm-2']) ?>
-                <div class="col-xs-9 col-sm-6 col-md-5 col-lg-4">
+                <?= form_label(lang('Config.invoice_default_comments'), 'invoice_default_comments', ['class' => 'control-label col-3 col-sm-2']) ?>
+                <div class="col-9 col-sm-6 col-md-5 col-lg-4">
                     <?= form_textarea([
                         'name'  => 'invoice_default_comments',
                         'id'    => 'invoice_default_comments',
@@ -63,8 +63,8 @@
             </div>
 
             <div class="form-group form-group-sm">
-                <?= form_label(lang('Config.invoice_email_message'), 'invoice_email_message', ['class' => 'control-label col-xs-3 col-sm-2']) ?>
-                <div class="col-xs-9 col-sm-6 col-md-5 col-lg-4">
+                <?= form_label(lang('Config.invoice_email_message'), 'invoice_email_message', ['class' => 'control-label col-3 col-sm-2']) ?>
+                <div class="col-9 col-sm-6 col-md-5 col-lg-4">
                     <?= form_textarea([
                         'name'  => 'invoice_email_message',
                         'id'    => 'invoice_email_message',
@@ -76,8 +76,8 @@
             </div>
 
             <div class="form-group form-group-sm">
-                <?= form_label(lang('Config.line_sequence'), 'line_sequence', ['class' => 'control-label col-xs-3 col-sm-2']) ?>
-                <div class="col-xs-9 col-sm-3 col-md-2">
+                <?= form_label(lang('Config.line_sequence'), 'line_sequence', ['class' => 'control-label col-3 col-sm-2']) ?>
+                <div class="col-9 col-sm-3 col-md-2">
                     <?= form_dropdown(
                         'line_sequence',
                         $line_sequence_options,
@@ -88,8 +88,8 @@
             </div>
 
             <div class="form-group form-group-sm">
-                <?= form_label(lang('Config.sales_invoice_format'), 'sales_invoice_format', ['class' => 'control-label col-xs-3 col-sm-2']) ?>
-                <div class="col-xs-9 col-sm-6 col-md-5 col-lg-4">
+                <?= form_label(lang('Config.sales_invoice_format'), 'sales_invoice_format', ['class' => 'control-label col-3 col-sm-2']) ?>
+                <div class="col-9 col-sm-6 col-md-5 col-lg-4">
                     <?= form_input([
                         'name'  => 'sales_invoice_format',
                         'id'    => 'sales_invoice_format',
@@ -100,8 +100,8 @@
             </div>
 
             <div class="form-group form-group-sm">
-                <?= form_label(lang('Config.last_used_invoice_number'), 'last_used_invoice_number', ['class' => 'control-label col-xs-3 col-sm-2']) ?>
-                <div class="col-xs-9 col-sm-3 col-md-2">
+                <?= form_label(lang('Config.last_used_invoice_number'), 'last_used_invoice_number', ['class' => 'control-label col-3 col-sm-2']) ?>
+                <div class="col-9 col-sm-3 col-md-2">
                     <?= form_input([
                         'type'  => 'number',
                         'name'  => 'last_used_invoice_number',
@@ -113,8 +113,8 @@
             </div>
 
             <div class="form-group form-group-sm">
-                <?= form_label(lang('Config.sales_quote_format'), 'sales_quote_format', ['class' => 'control-label col-xs-3 col-sm-2']) ?>
-                <div class="col-xs-9 col-sm-6 col-md-5 col-lg-4">
+                <?= form_label(lang('Config.sales_quote_format'), 'sales_quote_format', ['class' => 'control-label col-3 col-sm-2']) ?>
+                <div class="col-9 col-sm-6 col-md-5 col-lg-4">
                     <?= form_input([
                         'name'  => 'sales_quote_format',
                         'id'    => 'sales_quote_format',
@@ -125,8 +125,8 @@
             </div>
 
             <div class="form-group form-group-sm">
-                <?= form_label(lang('Config.last_used_quote_number'), 'last_used_quote_number', ['class' => 'control-label col-xs-3 col-sm-2']) ?>
-                <div class="col-xs-9 col-sm-3 col-md-2">
+                <?= form_label(lang('Config.last_used_quote_number'), 'last_used_quote_number', ['class' => 'control-label col-3 col-sm-2']) ?>
+                <div class="col-9 col-sm-3 col-md-2">
                     <?= form_input([
                         'type'  => 'number',
                         'name'  => 'last_used_quote_number',
@@ -138,8 +138,8 @@
             </div>
 
             <div class="form-group form-group-sm">
-                <?= form_label(lang('Config.quote_default_comments'), 'quote_default_comments', ['class' => 'control-label col-xs-3 col-sm-2']) ?>
-                <div class="col-xs-9 col-sm-6 col-md-5 col-lg-4">
+                <?= form_label(lang('Config.quote_default_comments'), 'quote_default_comments', ['class' => 'control-label col-3 col-sm-2']) ?>
+                <div class="col-9 col-sm-6 col-md-5 col-lg-4">
                     <?= form_textarea([
                         'name'  => 'quote_default_comments',
                         'id'    => 'quote_default_comments',
@@ -151,8 +151,8 @@
             </div>
 
             <div class="form-group form-group-sm">
-                <?= form_label(lang('Config.work_order_enable'), 'work_order_enable', ['class' => 'control-label col-xs-3 col-sm-2']) ?>
-                <div class="col-xs-9">
+                <?= form_label(lang('Config.work_order_enable'), 'work_order_enable', ['class' => 'control-label col-3 col-sm-2']) ?>
+                <div class="col-9">
                     <?= form_checkbox([
                         'name'    => 'work_order_enable',
                         'value'   => 'work_order_enable',
@@ -163,8 +163,8 @@
             </div>
 
             <div class="form-group form-group-sm">
-                <?= form_label(lang('Config.work_order_format'), 'work_order_format', ['class' => 'control-label col-xs-3 col-sm-2']) ?>
-                <div class="col-xs-9 col-sm-6 col-md-5 col-lg-4">
+                <?= form_label(lang('Config.work_order_format'), 'work_order_format', ['class' => 'control-label col-3 col-sm-2']) ?>
+                <div class="col-9 col-sm-6 col-md-5 col-lg-4">
                     <?= form_input([
                         'name'  => 'work_order_format',
                         'id'    => 'work_order_format',
@@ -175,8 +175,8 @@
             </div>
 
             <div class="form-group form-group-sm">
-                <?= form_label(lang('Config.last_used_work_order_number'), 'last_used_work_order_number', ['class' => 'control-label col-xs-3 col-sm-2']) ?>
-                <div class="col-xs-9 col-sm-3 col-md-2">
+                <?= form_label(lang('Config.last_used_work_order_number'), 'last_used_work_order_number', ['class' => 'control-label col-3 col-sm-2']) ?>
+                <div class="col-9 col-sm-3 col-md-2">
                     <?= form_input([
                         'type'  => 'number',
                         'name'  => 'last_used_work_order_number',

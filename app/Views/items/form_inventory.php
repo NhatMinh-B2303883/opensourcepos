@@ -15,10 +15,10 @@
     <fieldset id="inv_item_basic_info">
 
         <div class="form-group form-group-sm">
-            <?= form_label(lang('Items.item_number'), 'name', ['class' => 'control-label col-xs-3']) ?>
-            <div class="col-xs-8">
+            <?= form_label(lang('Items.item_number'), 'name', ['class' => 'control-label col-3']) ?>
+            <div class="col-8">
                 <div class="input-group">
-                    <span class="input-group-addon input-sm"><span class="glyphicon glyphicon-barcode"></span></span>
+                    <span class="input-group-addon input-sm"><span class="bi bi-upc-scan"></span></span>
                     <?= form_input([
                         'name'     => 'item_number',
                         'id'       => 'item_number',
@@ -31,8 +31,8 @@
         </div>
 
         <div class="form-group form-group-sm">
-            <?= form_label(lang('Items.name'), 'name', ['class' => 'control-label col-xs-3']) ?>
-            <div class="col-xs-8">
+            <?= form_label(lang('Items.name'), 'name', ['class' => 'control-label col-3']) ?>
+            <div class="col-8">
                 <?= form_input([
                     'name'     => 'name',
                     'id'       => 'name',
@@ -44,10 +44,10 @@
         </div>
 
         <div class="form-group form-group-sm">
-            <?= form_label(lang('Items.category'), 'category', ['class' => 'control-label col-xs-3']) ?>
-            <div class="col-xs-8">
+            <?= form_label(lang('Items.category'), 'category', ['class' => 'control-label col-3']) ?>
+            <div class="col-8">
                 <div class="input-group">
-                    <span class="input-group-addon input-sm"><span class="glyphicon glyphicon-tag"></span></span>
+                    <span class="input-group-addon input-sm"><span class="bi bi-tag"></span></span>
                     <?= form_input([
                         'name'     => 'category',
                         'id'       => 'category',
@@ -60,15 +60,15 @@
         </div>
 
         <div class="form-group form-group-sm">
-            <?= form_label(lang('Items.stock_location'), 'stock_location', ['class' => 'control-label col-xs-3']) ?>
-            <div class="col-xs-8">
+            <?= form_label(lang('Items.stock_location'), 'stock_location', ['class' => 'control-label col-3']) ?>
+            <div class="col-8">
                 <?= form_dropdown('stock_location', $stock_locations, $stock_location, ['onchange' => 'fill_quantity(this.value)', 'class' => 'form-control']) ?>
             </div>
         </div>
 
         <div class="form-group form-group-sm">
-            <?= form_label(lang('Items.current_quantity'), 'quantity', ['class' => 'control-label col-xs-3']) ?>
-            <div class="col-xs-4">
+            <?= form_label(lang('Items.current_quantity'), 'quantity', ['class' => 'control-label col-3']) ?>
+            <div class="col-4">
                 <?= form_input([
                     'name'     => 'quantity',
                     'id'       => 'quantity',
@@ -80,8 +80,8 @@
         </div>
 
         <div class="form-group form-group-sm">
-            <?= form_label(lang('Items.add_minus'), 'quantity', ['class' => 'control-label col-xs-3 text-danger required']) ?>
-            <div class="col-xs-4">
+            <?= form_label(lang('Items.add_minus'), 'quantity', ['class' => 'control-label col-3 text-danger required']) ?>
+            <div class="col-4">
                 <?= form_input([
                     'name'  => 'newquantity',
                     'id'    => 'newquantity',
@@ -91,8 +91,8 @@
         </div>
 
         <div class="form-group form-group-sm">
-            <?= form_label(lang('Items.inventory_comments'), 'description', ['class' => 'control-label col-xs-3']) ?>
-            <div class="col-xs-8">
+            <?= form_label(lang('Items.inventory_comments'), 'description', ['class' => 'control-label col-3']) ?>
+            <div class="col-8">
                 <?= form_textarea([
                     'name'  => 'trans_comment',
                     'id'    => 'trans_comment',

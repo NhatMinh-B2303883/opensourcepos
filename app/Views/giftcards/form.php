@@ -17,8 +17,8 @@
     <fieldset id="giftcard_basic_info">
 
         <div class="form-group form-group-sm">
-            <?= form_label(lang('Giftcards.person_id'), 'person_name', ['class' => 'control-label col-xs-3']) ?>
-            <div class="col-xs-8">
+            <?= form_label(lang('Giftcards.person_id'), 'person_name', ['class' => 'control-label col-3']) ?>
+            <div class="col-8">
                 <?= form_input([
                     'name'  => 'person_name',
                     'id'    => 'person_name',
@@ -36,8 +36,8 @@
         }
         ?>
         <div class="form-group form-group-sm">
-            <?= form_label(lang('Giftcards.giftcard_number'), 'giftcard_number', ['class' => "control-label col-xs-3$class"]) ?>
-            <div class="col-xs-4">
+            <?= form_label(lang('Giftcards.giftcard_number'), 'giftcard_number', ['class' => "control-label col-3$class"]) ?>
+            <div class="col-4">
                 <?= form_input([
                     'name'  => 'giftcard_number',
                     'id'    => 'giftcard_number',
@@ -49,8 +49,8 @@
 
 
         <div class="form-group form-group-sm">
-            <?= form_label(lang('Giftcards.card_value'), 'giftcard_amount', ['class' => 'control-label col-xs-3 text-danger required']) ?>
-            <div class="col-xs-4">
+            <?= form_label(lang('Giftcards.card_value'), 'giftcard_amount', ['class' => 'control-label col-3 text-danger required']) ?>
+            <div class="col-4">
                 <div class="input-group input-group-sm">
                     <?php if (!is_right_side_currency_symbol()): ?>
                         <span class="input-group-addon input-sm"><?= esc($config['currency_symbol']) ?></span>

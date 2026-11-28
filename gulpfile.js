@@ -114,17 +114,6 @@ gulp.task('update-licenses', async function() {
 // Group 2: Vendor Themes & Static Asset Copies
 // =============================================================================
 
-// Copy all Bootswatch 3 theme stylesheets and fonts to public/resources/bootswatch/
-gulp.task('copy-bootswatch', function() {
-    return pipeline(
-        gulp.src([
-            './node_modules/bootswatch/*/*.min.css',
-            './node_modules/bootswatch/fonts/*.*'
-        ], { base: './node_modules/bootswatch', encoding: false }),
-        gulp.dest('public/resources/bootswatch')
-    );
-});
-
 // Copy Bootswatch 5 theme stylesheets to public/resources/bootswatch5/,
 // excluding themes that were not present in Bootswatch 3
 gulp.task('copy-bootswatch5', function() {
@@ -137,21 +126,18 @@ gulp.task('copy-bootswatch5', function() {
     );
 });
 
-// Copy base Bootstrap 3 and Bootstrap 5 stylesheets
 gulp.task('copy-bootstrap', function() {
-    return Promise.all([
-        pipeline(
-            gulp.src('./node_modules/bootstrap/dist/css/bootstrap.min.css*', { encoding: false }),
-            gulp.dest('public/resources/bootswatch/bootstrap')
-        ),
-        pipeline(
-            gulp.src([
-                './node_modules/bootstrap5/dist/css/bootstrap.min.css*',
-                './node_modules/bootstrap5/dist/css/bootstrap.rtl.min.css*'
-            ], { encoding: false }),
-            gulp.dest('public/resources/bootswatch5/bootstrap')
-        )
-    ]);
+    return pipeline(
+        gulp.src('./node_modules/bootstrap5/dist/css/bootstrap.min.css*', { encoding: false }),
+        gulp.dest('public/resources/bootswatch5/bootstrap')
+    );
+});
+
+gulp.task('copy-bootstrap-icons', function() {
+    return pipeline(
+        gulp.src('./node_modules/bootstrap-icons/font/**', { base: './node_modules/bootstrap-icons/font', encoding: false }),
+        gulp.dest('public/resources/bootstrap-icons')
+    );
 });
 
 // Copy and rename menubar navigation SVG icons to public/images/menubar/
@@ -179,7 +165,6 @@ gulp.task('copy-menubar', async function() {
 gulp.task('debug-css', function() {
     const debugCss = gulp.src([
         './node_modules/jquery-ui-dist/jquery-ui.css',
-        './node_modules/bootstrap3-dialog/dist/css/bootstrap-dialog.css',
         './node_modules/jasny-bootstrap/dist/css/jasny-bootstrap.css',
         './node_modules/bootstrap-datetime-picker/css/bootstrap-datetimepicker.css',
         './node_modules/bootstrap-daterangepicker/daterangepicker.css',
@@ -208,7 +193,6 @@ gulp.task('debug-css', function() {
 gulp.task('prod-css', function() {
     const prodCss = gulp.src([
         './node_modules/jquery-ui-dist/jquery-ui.min.css',
-        './node_modules/bootstrap3-dialog/dist/css/bootstrap-dialog.min.css',
         './node_modules/jasny-bootstrap/dist/css/jasny-bootstrap.min.css',
         './node_modules/bootstrap-datetime-picker/css/bootstrap-datetimepicker.min.css',
         './node_modules/bootstrap-daterangepicker/daterangepicker.css',
@@ -242,14 +226,13 @@ gulp.task('debug-js', function() {
     const debugCoreJs = gulp.src([
         './node_modules/jquery/dist/jquery.js',
         './node_modules/jquery-ui-dist/jquery-ui.js',
-        './node_modules/bootstrap/dist/js/bootstrap.js',
+        './node_modules/bootstrap5/dist/js/bootstrap.bundle.min.js',
         './node_modules/bootstrap-table/dist/bootstrap-table.js',
         './node_modules/bootstrap-table/dist/extensions/mobile/bootstrap-table-mobile.js',
         './node_modules/bootstrap-table/dist/extensions/sticky-header/bootstrap-table-sticky-header.js',
         './node_modules/moment/min/moment.min.js',
         './node_modules/jquery-form/src/jquery.form.js',
         './node_modules/jquery-validation/dist/jquery.validate.js',
-        './node_modules/bootstrap3-dialog/dist/js/bootstrap-dialog.js',
         './node_modules/jasny-bootstrap/dist/js/jasny-bootstrap.js',
         './node_modules/bootstrap-select/dist/js/bootstrap-select.js',
         './node_modules/bootstrap-toggle/js/bootstrap-toggle.js',
@@ -288,14 +271,13 @@ gulp.task('prod-js', function() {
 
     const preminifiedVendorJs = gulp.src([
         './node_modules/jquery-ui-dist/jquery-ui.min.js',
-        './node_modules/bootstrap/dist/js/bootstrap.min.js',
+        './node_modules/bootstrap5/dist/js/bootstrap.bundle.min.js',
         './node_modules/bootstrap-table/dist/bootstrap-table.min.js',
         './node_modules/bootstrap-table/dist/extensions/mobile/bootstrap-table-mobile.min.js',
         './node_modules/bootstrap-table/dist/extensions/sticky-header/bootstrap-table-sticky-header.min.js',
         './node_modules/moment/min/moment.min.js',
         './node_modules/jquery-form/dist/jquery.form.min.js',
         './node_modules/jquery-validation/dist/jquery.validate.min.js',
-        './node_modules/bootstrap3-dialog/dist/js/bootstrap-dialog.min.js',
         './node_modules/jasny-bootstrap/dist/js/jasny-bootstrap.min.js',
         './node_modules/bootstrap-select/dist/js/bootstrap-select.min.js',
         './node_modules/bootstrap-toggle/js/bootstrap-toggle.min.js',
@@ -482,9 +464,9 @@ gulp.task('default',
         'clean',
         gulp.parallel(
             'update-licenses',
-            'copy-bootswatch',
             'copy-bootswatch5',
             'copy-bootstrap',
+            'copy-bootstrap-icons',
             'copy-menubar',
             gulp.series(
                 'debug-config',

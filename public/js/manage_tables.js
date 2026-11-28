@@ -21,7 +21,7 @@
 
             if (button_id == 'submit' && (!submitted && btn_id != "btnNew")) {
                 form.submit();
-                validator.valid() && $('#submit').prop('disabled', true).css('opacity', 0.5);
+                (!validator || validator.valid()) && $('#submit').prop('disabled', true).css('opacity', 0.5);
             }
             return false;
         }
@@ -30,6 +30,46 @@
     const button_class = {
         'submit' : 'btn-primary',
         'delete' : 'btn-danger'
+    };
+
+    const activeDialogs = new Set();
+    const closeAll = function() {
+        activeDialogs.forEach(dialog => dialog.hide());
+    };
+
+    const open = function(title, content, options) {
+        const modal = $('<div class="modal fade" tabindex="-1" aria-modal="true" role="dialog">').addClass(options.cssClass);
+        const dialog = $('<div class="modal-dialog modal-dialog-scrollable">').appendTo(modal);
+        const shell = $('<div class="modal-content">').appendTo(dialog);
+        const header = $('<div class="modal-header">').appendTo(shell);
+        const heading = $('<h2 class="modal-title fs-5">').text(title).appendTo(header);
+        heading.attr('id', 'ospos-dialog-title');
+        modal.attr('aria-labelledby', heading.attr('id'));
+        $('<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">').appendTo(header);
+        const body = $('<div class="modal-body">').append(content).appendTo(shell);
+        const footer = $('<div class="modal-footer">').appendTo(shell);
+        modal.appendTo(document.body);
+        const instance = new bootstrap.Modal(modal[0], {backdrop: 'static'});
+        const reference = {$modalBody: body, close: () => instance.hide()};
+
+        options.buttons.forEach(button => {
+            $('<button type="button" class="btn">').addClass(button.cssClass || 'btn-secondary')
+                .attr('id', button.id).text(button.label).on('click', () => button.action(reference)).appendTo(footer);
+        });
+        modal.on('keydown', event => {
+            const action = options.buttons.find(button => button.hotkey === event.which);
+            if (action && !$(event.target).is('textarea, button, select')) {
+                event.preventDefault();
+                action.action(reference);
+            }
+        });
+        modal.one('hidden.bs.modal', () => {
+            activeDialogs.delete(instance);
+            instance.dispose();
+            modal.remove();
+        });
+        activeDialogs.add(instance);
+        instance.show();
     };
 
     const init = function(selector) {
@@ -80,16 +120,11 @@
             return $(selector).off('click').on('click', function(event) {
                 let $link = $(event.target);
                 $link = !$link.is("a, button") ? $link.parents("a, button") : $link ;
-                BootstrapDialog.show($.extend({
-                    title: $link.attr('title'),
-                    message: (function() {
-                        const node = $('<div></div>');
-                        $.get($link.attr('href') || $link.data('href'), function(data) {
-                            node.html(data);
-                        });
-                        return node;
-                    })
-                }, buttons.call(this, event)));
+                const content = $('<div>');
+                $.get($link.attr('href') || $link.data('href'))
+                    .done(data => content.html(data))
+                    .fail(() => content.text(lang.line('common_error')));
+                open($link.attr('title'), content, buttons.call(this, event));
 
                 return false;
             });
@@ -100,6 +135,7 @@
         init: init,
         submit: submit,
         hide: hide,
+        closeAll: closeAll,
         clicked_id: clicked_id
     });
 
@@ -256,7 +292,7 @@
                 dialog_support.init("a.modal-dlg");
             },
             loadingTemplate: function (loadingMessage) {
-                return '<div class="loading-message text-center"><span class="glyphicon glyphicon-refresh glyphicon-refresh-animate"></span><span role="status">' + loadingMessage + '</span></div>';
+                return '<div class="loading-message text-center"><span class="bi bi-arrow-clockwise bi-refresh-animate"></span><span role="status">' + loadingMessage + '</span></div>';
             },
             loadingFontSize: '1em',
             queryParamsType: 'limit',

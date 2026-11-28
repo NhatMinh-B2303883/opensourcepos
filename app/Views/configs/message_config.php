@@ -13,11 +13,11 @@
             <ul id="message_error_message_box" class="error_message_box"></ul>
 
             <div class="form-group form-group-sm">
-                <?= form_label(lang('Config.msg_uid'), 'msg_uid', ['class' => 'control-label col-xs-3 col-sm-2 text-danger required']) ?>
-                <div class="col-xs-9 col-sm-6 col-md-5 col-lg-4">
+                <?= form_label(lang('Config.msg_uid'), 'msg_uid', ['class' => 'control-label col-3 col-sm-2 text-danger required']) ?>
+                <div class="col-9 col-sm-6 col-md-5 col-lg-4">
                     <div class="input-group">
                         <span class="input-group-addon input-sm">
-                            <span class="glyphicon glyphicon-user"></span>
+                            <span class="bi bi-person"></span>
                         </span>
                         <?= form_input([
                             'name'  => 'msg_uid',
@@ -30,11 +30,11 @@
             </div>
 
             <div class="form-group form-group-sm">
-                <?= form_label(lang('Config.msg_pwd'), 'msg_pwd', ['class' => 'control-label col-xs-3 col-sm-2']) ?>
-                <div class="col-xs-9 col-sm-6 col-md-5 col-lg-4">
+                <?= form_label(lang('Config.msg_pwd'), 'msg_pwd', ['class' => 'control-label col-3 col-sm-2']) ?>
+                <div class="col-9 col-sm-6 col-md-5 col-lg-4">
                     <div class="input-group">
                         <span class="input-group-addon input-sm">
-                            <span class="glyphicon glyphicon-lock"></span>
+                            <span class="bi bi-lock"></span>
                         </span>
                         <input type="password"
                                name="msg_pwd"
@@ -47,11 +47,11 @@
             </div>
 
             <div class="form-group form-group-sm">
-                <?= form_label(lang('Config.msg_src'), 'msg_src', ['class' => 'control-label col-xs-3 col-sm-2 text-danger required']) ?>
-                <div class="col-xs-9 col-sm-6 col-md-5 col-lg-4">
+                <?= form_label(lang('Config.msg_src'), 'msg_src', ['class' => 'control-label col-3 col-sm-2 text-danger required']) ?>
+                <div class="col-9 col-sm-6 col-md-5 col-lg-4">
                     <div class="input-group">
                         <span class="input-group-addon input-sm">
-                            <span class="glyphicon glyphicon-bullhorn"></span>
+                            <span class="bi bi-megaphone"></span>
                         </span>
                         <?= form_input([
                             'name'  => 'msg_src',
@@ -64,8 +64,8 @@
             </div>
 
             <div class="form-group form-group-sm">
-                <?= form_label(lang('Config.msg_msg'), 'msg_msg', ['class' => 'control-label col-xs-3 col-sm-2']) ?>
-                <div class="col-xs-9 col-sm-6 col-md-5 col-lg-4">
+                <?= form_label(lang('Config.msg_msg'), 'msg_msg', ['class' => 'control-label col-3 col-sm-2']) ?>
+                <div class="col-9 col-sm-6 col-md-5 col-lg-4">
                     <?= form_textarea([
                         'name'        => 'msg_msg',
                         'id'          => 'msg_msg',

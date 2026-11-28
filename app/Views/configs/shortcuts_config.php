@@ -32,8 +32,8 @@ $shortcutLabels = [
 
             <?php foreach ($shortcutLabels as $name => $label): ?>
                 <div class="form-group form-group-sm">
-                    <?= form_label($label, 'key_' . $name, ['class' => 'control-label col-xs-6 col-sm-5 col-md-4 col-lg-3']) ?>
-                    <div class="col-xs-6 col-sm-3 col-md-2">
+                    <?= form_label($label, 'key_' . $name, ['class' => 'control-label col-6 col-sm-5 col-md-4 col-lg-3']) ?>
+                    <div class="col-6 col-sm-3 col-md-2">
                         <?php $keyboardShortcutSelectedValue = $keyboardShortcuts[$name]['value'] ?? ''; ?>
                         <?= form_dropdown(
                             'key_' . $name,

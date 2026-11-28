@@ -13,8 +13,8 @@
     <fieldset id="supplier_basic_info">
 
         <div class="form-group form-group-sm">
-            <?= form_label(lang('Suppliers.company_name'), 'company_name', ['class' => 'control-label col-xs-3 text-danger required']) ?>
-            <div class="col-xs-8">
+            <?= form_label(lang('Suppliers.company_name'), 'company_name', ['class' => 'control-label col-3 text-danger required']) ?>
+            <div class="col-8">
                 <?= form_input([
                     'name'  => 'company_name',
                     'id'    => 'company_name_input',
@@ -25,15 +25,15 @@
         </div>
 
         <div class="form-group form-group-sm">
-            <?= form_label(lang('Suppliers.category'), 'category', ['class' => 'control-label col-xs-3 text-danger required']) ?>
-            <div class="col-xs-6">
+            <?= form_label(lang('Suppliers.category'), 'category', ['class' => 'control-label col-3 text-danger required']) ?>
+            <div class="col-6">
                 <?= form_dropdown('category', $categories, $person_info->category, ['class' => 'form-control', 'id' => 'category']) ?>
             </div>
         </div>
 
         <div class="form-group form-group-sm">
-            <?= form_label(lang('Suppliers.agency_name'), 'agency_name', ['class' => 'control-label col-xs-3']) ?>
-            <div class="col-xs-8">
+            <?= form_label(lang('Suppliers.agency_name'), 'agency_name', ['class' => 'control-label col-3']) ?>
+            <div class="col-8">
                 <?= form_input([
                     'name'  => 'agency_name',
                     'id'    => 'agency_name_input',
@@ -46,8 +46,8 @@
         <?= view('people/form_basic_info') ?>
 
         <div class="form-group form-group-sm">
-            <?= form_label(lang('Suppliers.account_number'), 'account_number', ['class' => 'control-label col-xs-3']) ?>
-            <div class="col-xs-8">
+            <?= form_label(lang('Suppliers.account_number'), 'account_number', ['class' => 'control-label col-3']) ?>
+            <div class="col-8">
                 <?= form_input([
                     'name'  => 'account_number',
                     'id'    => 'account_number',
@@ -58,8 +58,8 @@
         </div>
 
         <div class="form-group form-group-sm">
-            <?= form_label(lang('Suppliers.tax_id'), 'tax_id', ['class' => 'control-label col-xs-3']) ?>
-            <div class="col-xs-8">
+            <?= form_label(lang('Suppliers.tax_id'), 'tax_id', ['class' => 'control-label col-3']) ?>
+            <div class="col-8">
                 <?= form_input([
                     'name'  => 'tax_id',
                     'id'    => 'tax_id',

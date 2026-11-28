@@ -16,15 +16,15 @@
     <fieldset id="item_basic_info">
 
         <div class="form-group form-group-sm">
-            <?= form_label(lang('Expenses.info'), 'expenses_info', ['class' => 'control-label col-xs-3']) ?>
-            <?= form_label(!empty($expenses_info->expense_id) ? lang('Expenses.expense_id') . " $expenses_info->expense_id" : '', 'expenses_info_id', ['class' => 'control-label col-xs-8', 'style' => 'text-align: left']) ?>
+            <?= form_label(lang('Expenses.info'), 'expenses_info', ['class' => 'control-label col-3']) ?>
+            <?= form_label(!empty($expenses_info->expense_id) ? lang('Expenses.expense_id') . " $expenses_info->expense_id" : '', 'expenses_info_id', ['class' => 'control-label col-8', 'style' => 'text-align: left']) ?>
         </div>
 
         <div class="form-group form-group-sm">
-            <?= form_label(lang('Expenses.date'), 'date', ['class' => 'control-label col-xs-3 text-danger required']) ?>
-            <div class="col-xs-6">
+            <?= form_label(lang('Expenses.date'), 'date', ['class' => 'control-label col-3 text-danger required']) ?>
+            <div class="col-6">
                 <div class="input-group">
-                    <span class="input-group-addon input-sm"><span class="glyphicon glyphicon-calendar"></span></span>
+                    <span class="input-group-addon input-sm"><span class="bi bi-calendar3"></span></span>
                     <?= form_input([
                         'name'     => 'date',
                         'class'    => 'form-control input-sm datetime',
@@ -36,8 +36,8 @@
         </div>
 
         <div class="form-group form-group-sm">
-            <?= form_label(lang('Expenses.supplier_name'), 'supplier_name', ['class' => 'control-label col-xs-3']) ?>
-            <div class="col-xs-6">
+            <?= form_label(lang('Expenses.supplier_name'), 'supplier_name', ['class' => 'control-label col-3']) ?>
+            <div class="col-6">
                 <?= form_input([
                     'name'  => 'supplier_name',
                     'id'    => 'supplier_name',
@@ -50,16 +50,16 @@
                     'id'   => 'supplier_id'
                 ]) ?>
             </div>
-            <div class="col-xs-2">
+            <div class="col-2">
                 <a id="remove_supplier_button" class="btn btn-danger btn-sm" title="Remove Supplier">
-                    <span class="glyphicon glyphicon-remove"></span>
+                    <span class="bi bi-x-lg"></span>
                 </a>
             </div>
         </div>
 
         <div class="form-group form-group-sm">
-            <?= form_label(lang('Expenses.supplier_tax_code'), 'supplier_tax_code', ['class' => 'control-label col-xs-3']) ?>
-            <div class="col-xs-6">
+            <?= form_label(lang('Expenses.supplier_tax_code'), 'supplier_tax_code', ['class' => 'control-label col-3']) ?>
+            <div class="col-6">
                 <?= form_input([
                     'name'  => 'supplier_tax_code',
                     'id'    => 'supplier_tax_code',
@@ -70,8 +70,8 @@
         </div>
 
         <div class="form-group form-group-sm">
-            <?= form_label(lang('Expenses.amount'), 'amount', ['class' => 'control-label col-xs-3 text-danger required']) ?>
-            <div class="col-xs-6">
+            <?= form_label(lang('Expenses.amount'), 'amount', ['class' => 'control-label col-3 text-danger required']) ?>
+            <div class="col-6">
                 <div class="input-group input-group-sm">
                     <?php if (!is_right_side_currency_symbol()): ?>
                         <span class="input-group-addon input-sm"><b><?= esc($config['currency_symbol']) ?></b></span>
@@ -90,8 +90,8 @@
         </div>
 
         <div class="form-group form-group-sm">
-            <?= form_label(lang('Expenses.tax_amount'), 'tax_amount', ['class' => 'control-label col-xs-3']) ?>
-            <div class="col-xs-6">
+            <?= form_label(lang('Expenses.tax_amount'), 'tax_amount', ['class' => 'control-label col-3']) ?>
+            <div class="col-6">
                 <div class="input-group input-group-sm">
                     <?php if (!is_right_side_currency_symbol()): ?>
                         <span class="input-group-addon input-sm"><b><?= esc($config['currency_symbol']) ?></b></span>
@@ -110,22 +110,22 @@
         </div>
 
         <div class="form-group form-group-sm">
-            <?= form_label(lang('Expenses.payment'), 'payment_type', ['class' => 'control-label col-xs-3']) ?>
-            <div class="col-xs-6">
+            <?= form_label(lang('Expenses.payment'), 'payment_type', ['class' => 'control-label col-3']) ?>
+            <div class="col-6">
                 <?= form_dropdown('payment_type', $payment_options, $expenses_info->payment_type, ['class' => 'form-control', 'id' => 'payment_type']) ?>
             </div>
         </div>
 
         <div class="form-group form-group-sm">
-            <?= form_label(lang('Expenses_categories.name'), 'category', ['class' => 'control-label col-xs-3']) ?>
-            <div class="col-xs-6">
+            <?= form_label(lang('Expenses_categories.name'), 'category', ['class' => 'control-label col-3']) ?>
+            <div class="col-6">
                 <?= form_dropdown('expense_category_id', $expense_categories, $expenses_info->expense_category_id, ['class' => 'form-control', 'id' => 'category']) ?>
             </div>
         </div>
 
         <div class="form-group form-group-sm">
-            <?= form_label(lang('Expenses.employee'), 'employee', ['class' => 'control-label col-xs-3']) ?>
-            <div class="col-xs-6">
+            <?= form_label(lang('Expenses.employee'), 'employee', ['class' => 'control-label col-3']) ?>
+            <div class="col-6">
                 <?php if ($can_assign_employee): ?>
                     <?= form_dropdown('employee_id', $employees, $expenses_info->employee_id, 'id="employee_id" class="form-control"') ?>
                 <?php else: ?>
@@ -136,8 +136,8 @@
         </div>
 
         <div class="form-group form-group-sm">
-            <?= form_label(lang('Expenses.description'), 'description', ['class' => 'control-label col-xs-3']) ?>
-            <div class="col-xs-6">
+            <?= form_label(lang('Expenses.description'), 'description', ['class' => 'control-label col-3']) ?>
+            <div class="col-6">
                 <?= form_textarea([
                     'name'  => 'description',
                     'id'    => 'description',
@@ -149,8 +149,8 @@
 
         <?php if (!empty($expenses_info->expense_id)) { ?>
             <div class="form-group form-group-sm">
-                <?= form_label(lang('Expenses.is_deleted') . ':', 'deleted', ['class' => 'control-label col-xs-3']) ?>
-                <div class="col-xs-5">
+                <?= form_label(lang('Expenses.is_deleted') . ':', 'deleted', ['class' => 'control-label col-3']) ?>
+                <div class="col-5">
                     <?= form_checkbox([
                         'name'    => 'deleted',
                         'id'      => 'deleted',
