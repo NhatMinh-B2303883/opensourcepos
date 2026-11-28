@@ -14,27 +14,31 @@ The build process uses the build tools "npm" and "gulp" to piece everything toge
 
 ## Prerequisites
 
-- Install Node.js 22 or later
-- Install the latest version of NPM (tested using version 9.4.2)
-- Install the latest version of Composer (tested using composer 2.5.1)
+- Install PHP and the extensions listed in `composer.json`, Composer 2, and Node.js 22 or later with npm.
+- Use an empty MySQL database for a fresh install and a separate database for PHPUnit.
 
 ## The Workflow
 
-1. Download the code from the master branch found at https://github.com/opensourcepos/opensourcepos/tree/master.
-2. Unzip it and copy the contents into the working folder.
-3. Start a terminal session from the root of your working folder. For example, I normally open up the working folder in PHPStorm and run the commands from the Terminal provided by the IDE.
-4. Enter the following three commands in sequence:
-    - `composer install`
-    - `npm install`
-    - `npm run build`
+Run these commands from the project root:
 
-That's all there is to it.
+```sh
+composer install
+npm ci
+npm run build
+```
+
+Keep both lockfiles. Gulp writes `public/resources` and inserts the corresponding versioned asset tags into `app/Views/login.php`, `app/Views/configs/manage.php`, `app/Views/partial/header.php`, and `app/Views/reports/graphical.php`. Build in a separate distribution directory to keep the source checkout clean. For example, export `HEAD` with `git archive --format=zip --output=../ospos-build.zip HEAD`, extract it into a new directory, and run the commands there. Serve that directory's `public` folder with its generated views and assets together.
 
 Note: If you receive messages similar to 'codeigniter4/framework v4.3.1 requires ext-intl', this is an indicator that you do not have intl enabled in php.ini
 
-After the build tasks are complete, if you have the database set up and a preconfigured copy of .env, just drop the .env file into the root of the working folder. You should be ready to go.
+Copy `.env.example` to `.env` in the build directory and configure credentials for the dedicated database. Keep `.env` private. For local development on port 38084, set `app.baseURL` to `http://127.0.0.1:38084/` and include `127.0.0.1:38084` in `app.allowedHostnames`. Include the port in the allowed host entry so login redirects and asset requests preserve it.
 
-If you do not have an existing (and upgraded) database, then you will need to continue from this point forward with the standard installation instructions, but at this point you have a runnable version of OSPOS.
+```sh
+php spark migrate
+php spark serve --host 127.0.0.1 --port 38084
+```
+
+Open `http://127.0.0.1:38084/login`. For the customer CSV worker, run `php spark jobs:customers` from the same build directory and with the same application database. For PHPUnit, configure `database.tests` to use its separate database and run `php vendor/bin/phpunit --no-coverage`. See [installation instructions](INSTALL.md) for the supported PHP extensions and first login.
 
 ### Windows Platform
 
