@@ -72,6 +72,13 @@ class Sales extends Secure_Controller
         return $this->reload();
     }
 
+    public function getCustomerDisplay(): ResponseInterface
+    {
+        return $this->response
+            ->setHeader('Cache-Control', 'no-store')
+            ->setBody(view('sales/customer_display'));
+    }
+
     /**
      * Load the sale edit modal. Used in app/Views/sales/register.php.
      *
@@ -902,6 +909,7 @@ class Sales extends Secure_Controller
                     return $this->reload($data);
                 } else {
                     $data['barcode'] = $this->barcode_lib->generate_receipt_barcode($data['sale_id']);
+                    $data['displayStatus'] = 'completed';
                     $this->sale_lib->clear_all();
                     return view('sales/' . $invoiceView, $data);
                 }
@@ -1024,6 +1032,7 @@ class Sales extends Secure_Controller
                 }
                 $data['receipt_template_view'] = $receiptTemplate;
 
+                $data['displayStatus'] = 'completed';
                 $this->sale_lib->clear_all();
                 return view('sales/receipt', $data);
             }
@@ -1735,7 +1744,7 @@ class Sales extends Secure_Controller
         }
 
         $this->sale_lib->clear_all();
-        return $this->reload();
+        return $this->reload(['displayStatus' => 'cancelled']);
     }
 
     /**
@@ -1794,6 +1803,7 @@ class Sales extends Secure_Controller
             $this->sale_lib->clear_all();
         } else {
             $data['success'] = lang('Sales.successfully_suspended_sale');
+            $data['displayStatus'] = 'suspended';
             $this->sale_lib->clear_all();
         }
 

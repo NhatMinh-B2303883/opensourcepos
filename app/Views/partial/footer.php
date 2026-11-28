@@ -19,5 +19,8 @@ use Config\OSPOS;
                 </strong>
             </div>
         </div>
+        <?php if (isset($displayStatus) && $displayStatus === 'completed' && isset($sale_id_num) && $sale_id_num > 0) : ?>
+            <?= view('sales/customer_display_payload', compact('config', 'cart', 'taxes', 'subtotal', 'discount', 'total', 'displayStatus')) ?>
+        <?php endif; ?>
     </body>
 </html>

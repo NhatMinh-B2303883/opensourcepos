@@ -66,6 +66,15 @@ helper('url');
 ?>
 
 <div id="register_wrapper">
+    <div class="text-end mb-2">
+        <button type="button" class="btn btn-outline-primary btn-sm" id="open-customer-display"
+                data-url="<?= esc(site_url('sales/customerDisplay'), 'attr') ?>">
+            <?= esc(lang('CustomerDisplay.title')) ?>
+        </button>
+    </div>
+    <?= view('sales/customer_display_payload', compact('config', 'cart', 'taxes', 'subtotal', 'discount', 'total') + [
+        'displayStatus' => $displayStatus ?? (empty($cart) ? 'idle' : ($payments_cover_total ? 'paid' : 'active'))
+    ]) ?>
 
     <!-- Top register controls -->
     <?= form_open("$controller_name/changeMode", ['id' => 'mode_form', 'class' => 'form-horizontal panel panel-default']) ?>
