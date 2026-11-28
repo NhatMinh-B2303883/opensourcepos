@@ -6,6 +6,7 @@ use App\Libraries\CustomerCsvImport;
 use App\Libraries\Mailchimp_lib;
 
 use App\Models\Customer;
+use App\Models\CustomerImportJob;
 use App\Models\Customer_rewards;
 use App\Models\Tax_code;
 use CodeIgniter\HTTP\DownloadResponse;
@@ -414,8 +415,29 @@ class Customers extends Persons
 
         helper('importfile');
         try {
+            $background = $this->request->getPost('queue_job') === '1';
+            if ($background && ($upload['size'] ?? 0) > 2 * 1024 * 1024) {
+                throw new RuntimeException(lang('CustomerImportJobs.too_large'));
+            }
+
             $rows = readCustomerImportCsv($upload['tmp_name']);
             $employeeId = (int) $this->employee->get_logged_in_employee_info()->person_id;
+            if ($background) {
+                if ($this->_list_id !== '') {
+                    throw new RuntimeException(lang('CustomerImportJobs.mailchimp_required'));
+                }
+                if (count($rows) > 5000) {
+                    throw new RuntimeException(lang('CustomerImportJobs.too_large'));
+                }
+
+                $jobId = model(CustomerImportJob::class)->enqueue($employeeId, $rows);
+                return $this->response->setStatusCode(202)->setJSON([
+                    'success' => true,
+                    'job_id' => $jobId,
+                    'message' => lang('CustomerImportJobs.enqueued', [$jobId])
+                ]);
+            }
+
             $contacts = (new CustomerCsvImport())->import($rows, $employeeId);
         } catch (InvalidArgumentException | RuntimeException $error) {
             return $this->response->setJSON(['success' => false, 'message' => esc($error->getMessage())]);

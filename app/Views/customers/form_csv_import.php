@@ -6,6 +6,9 @@
         <div class="form-group form-group-sm">
             <div class="col-12">
                 <a href="<?= esc('customers/csv') ?>"><?= lang('Common.download_import_template') ?></a>
+                <a class="ms-3" href="<?= esc(site_url('customer_import_jobs'), 'attr') ?>">
+                    <?= esc(lang('CustomerImportJobs.title')) ?>
+                </a>
             </div>
         </div>
 
@@ -19,6 +22,11 @@
                     <a href="#" class="input-group-addon input-sm btn btn-default fileinput-exists" data-dismiss="fileinput"><?= lang('Common.import_remove_file') ?></a>
                 </div>
             </div>
+        </div>
+
+        <div class="form-check">
+            <input class="form-check-input" type="checkbox" name="queue_job" id="queue_job" value="1">
+            <label class="form-check-label" for="queue_job"><?= esc(lang('CustomerImportJobs.background')) ?></label>
         </div>
 
     </fieldset>
