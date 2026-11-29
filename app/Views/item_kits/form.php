@@ -214,8 +214,9 @@
             delay: 10,
             appendTo: '.modal-content',
             select: function(e, ui) {
-                if ($('#item_kit_item_' + ui.item.value).length == 1) {
-                    $('#item_kit_item_' + ui.item.value).val(parseFloat($('#item_kit_item_' + ui.item.value).val()) + 1);
+                const $qtyInput = $('#item_qty_' + ui.item.value);
+                if ($($qtyInput).length === 1) {
+                    $qtyInput.val((parseFloat($qtyInput.val()) || 0) + 1);
                 } else {
                     $('#item_kit_items').append('<tr>' +
                         '<td><a href="#" onclick="return delete_item_kit_row(this);"><span class="bi bi-trash"></span></a></td>' +
